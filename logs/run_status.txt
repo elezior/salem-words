@@ -7,3 +7,4 @@ two_families_large_17_40  exit 0  47 s  finished 01:11:47
 two_families_16_7_64  exit 0  4 s  finished 01:11:51
 ALL DONE
 words_check  run again after two_families.py, so that its part D reads out/two_families.json: exit 0, stderr empty
+version 2 (19 December 2026): k3_types.py 10: exit 0, stderr empty; k3_direct.py 36 30 20 12: exit 0, stderr empty

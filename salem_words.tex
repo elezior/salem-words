@@ -28,7 +28,7 @@
 the equation of a word and families of mirrors}
 \author{Timothy Alec Salem}
 \address{Independent researcher}
-\date{19 December 2026}
+\date{19 December 2026 (version 2)}
 \subjclass[2020]{11R06, 11H56, 20F55}
 \keywords{Salem numbers, Pisot numbers, Salem's construction, Lehmer's problem, Lorentzian lattices, Coxeter groups}
 \dedicatory{To the memory of my great-grandfather Rapha\"el Salem (1898--1963)}
@@ -45,13 +45,13 @@ orbits of the letters under $\sigma$ are finite, the negative square of the latt
 set of orbits which is one orbit, or two orbits, or three to ten orbits whose folded Gram matrix is that of a
 hyperbolic Coxeter diagram with labels $3,4,6,\infty$; (3)~if a letter has an infinite orbit, or if one orbit
 is enough, then $\tau>203/200$, hence $\tau$ is at least Lehmer's number; (4)~bounds for the order of $\sigma$
-on such a set of orbits (its twist). Consequently, if a pair $(P,2)$ whose mass at $1$ is at least $\frac12$
-produces a Salem number below Lehmer's number, then for every such word the smallest sets are two orbits with
-twist at least $65$, or three to ten orbits as above with twist at least $33$ whose links contain a cycle.
-With the reduction of an earlier note, the question whether the exponent $2$ can go below Lehmer's number is
-reduced to these two kinds of finite configurations of roots. It is not answered here. We give the explicit
-equation for two orbits and report a search in which no configuration of two orbits gives a number below
-Lehmer's number, which is attained.
+on such a set of orbits (its twist): in the third case it is at most $16$, by a finite computation.
+Consequently, if a pair $(P,2)$ whose mass at $1$ is at least $\frac12$ produces a Salem number below Lehmer's
+number, then for every such word the smallest sets consist of two orbits and have twist at least $65$. With
+the reduction of an earlier note, the question whether the exponent $2$ can go below Lehmer's number is reduced
+to this one kind of finite configurations of roots. It is not answered here. We give the explicit equation for
+two orbits and report a search in which no configuration of two orbits gives a number below Lehmer's number,
+which is attained.
 \end{abstract}
 
 \maketitle
@@ -180,11 +180,19 @@ $\lambda(g)^{d'}\ge(1+\sqrt5)/2$ if $d'\ge3$.
 For the hyperbolic component of $\Gamma$ this is \cite[Theorem~2]{SalemTwist}; for a part, the last three
 bounds are \cite[Proposition~19]{SalemTwoExp}, and the same proof gives (i) and (ii), which we need here.
 
-\begin{proposition}[trees]\label{prop:tree}
-Let $\Gamma'$ be a minimal part of kind \emph{(K3)}, with orbits of sizes $d_1,\dots,d_m$, and suppose that
-the graph of its links is a tree. Put $e_i=d_i$ if $D_1(O_i)=0$ and $e_i=d_i/2$ if $D_1(O_i)=1$. Then the
-integers $e_1,\dots,e_m$ have no common divisor larger than $1$, and the twist of $\Gamma'$ is at most $32$; it is at most $12$ if $m\ge4$.
+\begin{proposition}[kind (K3)]\label{prop:tree}
+Let $\Gamma'$ be a minimal part of kind \emph{(K3)}, with orbits of sizes $d_1,\dots,d_m$. Put $e_i=d_i$ if
+$D_1(O_i)=0$ and $e_i=d_i/2$ if $D_1(O_i)=1$.
+\begin{itemize}
+\item[(a)] If the graph of the links of $\Gamma'$ is a tree, then the integers $e_1,\dots,e_m$ have no common
+divisor larger than $1$, and the twist of $\Gamma'$ is at most $32$; it is at most $12$ if $m\ge4$.
+\item[(b)] In all cases the twist of $\Gamma'$ is at most $16$.
+\end{itemize}
 \end{proposition}
+
+Part (a) has a short proof (Section~\ref{sec:fam}). Part (b) rests on Lemma~\ref{lem:char}, on a bound for the
+common divisor of the $e_i$ (Lemma~\ref{lem:gbound}) and on a finite computation, described in
+Section~\ref{sec:K3}: such a part has one of $239$ types, and for each type finitely many sizes are possible.
 
 \begin{theorem}[pairs]\label{thm:pairs}
 Let $(P,2)$ produce $\tau$, with mass at least $\frac12$ at $1$, and let $(C;\rho_1,\dots,\rho_k;\sigma)$ be a
@@ -192,13 +200,9 @@ word of $U$ along its axis. Then $\sigma$ is not hyperbolic, and:
 \begin{itemize}
 \item[(a)] if a letter has an infinite orbit, or a finite orbit $O$ with $D_1(O)\ge3$, then $\tau\ge\lam$;
 \item[(b)] otherwise $\Gamma$ is finite, it contains a minimal part, and every minimal part is of kind
-\emph{(K2)} or \emph{(K3)}. If moreover $\tau<203/200$, then every minimal part $\Gamma'$, of twist $d'$,
-satisfies:
-\begin{itemize}
-\item[] if it is of kind \emph{(K2)}, then $d'\ge65$;
-\item[] if it is of kind \emph{(K3)}, then $d'\ge33$,
-$\alpha(\Gamma')<(203/200)^{d'/2}+(203/200)^{-d'/2}$, and the graph of its links is not a tree.
-\end{itemize}
+\emph{(K2)} or \emph{(K3)}. If moreover $\tau<203/200$, then every minimal part is of kind \emph{(K2)} and
+has twist at least $65$; its twist is at least $130$ if two of its elements have a product $\le-3$; and the
+sizes $d_1,d_2$ of its two orbits satisfy $d_1d_2\le16\gcd(d_1,d_2)^2$.
 \end{itemize}
 \end{theorem}
 
@@ -206,17 +210,20 @@ $\alpha(\Gamma')<(203/200)^{d'/2}+(203/200)^{-d'/2}$, and the graph of its links
 Suppose that Salem's construction with an exponent at least $2$ produces a Salem number smaller than $\lam$.
 Then there is a pair $(P,2)$ of mass at least $\frac12$ producing a number $\tau<203/200$, and for every word
 of $U$ along its axis all the orbits are finite with $D_1\le2$, there is a minimal part, and every minimal
-part is as in Theorem~\ref{thm:pairs}(b): two orbits with twist at least $65$, or of kind \emph{(K3)} with
-twist at least $33$ and a graph of links which is not a tree.
+part consists of two orbits and has twist at least $65$.
 \end{corollary}
 
-So the open question is reduced to two statements about finite configurations of roots with pairwise
-non-positive products and a cyclic symmetry: the configurations (K2) with twist at least $65$, and the
-configurations (K3) with twist at least $33$ whose graph of links is not a tree, do not occur in a word with
-$\lambda<203/200$. Neither is proved here. For (K2), Section~\ref{sec:two} gives the explicit equation and the
-positivity conditions, and Section~\ref{sec:data} reports a search in which no configuration gives a number
-below $\lam$. For (K3) the diagrams form a finite list and the sizes of the orbits are tied to the labels
-(Remark~\ref{rem:K3}); in the known pairs the twists of the parts of kind (K3) are at most $12$.
+So the open question is reduced to one statement about finite configurations of roots with pairwise
+non-positive products and a cyclic symmetry: two orbits with $D_1\le2$ which carry a negative square and have
+twist at least $65$ do not occur in a word with $\lambda<203/200$. This is not proved here.
+Section~\ref{sec:two} gives the explicit equation and the positivity conditions for two orbits, and
+Section~\ref{sec:data} reports a search in which no configuration gives a number below $\lam$. Lehmer's number
+itself is given by configurations of two orbits, with twists $8$, $10$ and $12$.
+
+\subsection*{Version 1} Version~1 of this note (19 December 2026) contained
+Proposition~\ref{prop:tree}(a) only and left open the parts of kind (K3) whose graph of links has a cycle.
+Part (b) of that proposition, Lemma~\ref{lem:gbound}, Section~\ref{sec:K3} and Proposition~\ref{prop:two2} are new, and
+Theorem~\ref{thm:pairs} and Corollary~\ref{cor:reduce} are stated accordingly.
 
 \subsection*{The known pairs} For the $576$ pairs with $203/200\le\tau\le13/10$ of \cite{SalemExp3}, the word
 of \cite{SalemTwist} has only finite orbits for $528$ pairs and one letter with an infinite orbit for each of
@@ -340,7 +347,7 @@ positive type is of finite type \cite[Chapter~2]{Humphreys}; so, when $m\ge4$, n
 is not connected.
 \end{remark}
 
-\begin{proof}[Proof of Proposition \ref{prop:tree}]
+\begin{proof}[Proof of Proposition \ref{prop:tree}(a)]
 Let $g$ be the greatest common divisor of the $e_i$ and let $\zeta^g=1$. Then $\zeta^{d_i}=1$ for all $i$, and
 $\zeta^{d_i/2}=1$ when $D_1(O_i)=1$; in that case the only root of $O_i$ not orthogonal to $a_i$ is
 $\sigma^{d_i/2}a_i$. So, with the notation of Lemma~\ref{lem:char}, $I_\zeta$ is the set of all indices and
@@ -505,10 +512,10 @@ Proposition~\ref{prop:part}, $\tau\ge\lam$ if $d'=1$ and $\tau^2\ge\theta_0$ if 
 $\tau^{d'}\ge(1+\sqrt5)/2>1.6104>(203/200)^{32}$ if $d'\ge3$; so $d'\ge33$. If $\Gamma'$ is of kind (K2) and
 two of its elements have a product $\le-3$, then $(203/200)^{d'}>(7+3\sqrt5)/2>6.85$ and $d'\ge130$; otherwise
 $(203/200)^{d'}>\beta(\Gamma')\ge(3+\sqrt5)/2$ by Lemma~\ref{lem:alpha2}, and
-$(203/200)^{64}<2.594<(3+\sqrt5)/2$; so $d'\ge65$. If $\Gamma'$ is of kind (K3), no product is $\le-3$
-(Remark~\ref{rem:K3}), so $\beta(\Gamma')\le\tau^{d'}<(203/200)^{d'}$, that is
-$\alpha(\Gamma')<(203/200)^{d'/2}+(203/200)^{-d'/2}$; and the last assertion is
-Proposition~\ref{prop:tree}, since $d'\ge33$.
+$(203/200)^{64}<2.594<(3+\sqrt5)/2$; so $d'\ge65$. In that case $d_1d_2\ge d'\ge65$, so the function $v$ of
+Proposition~\ref{prop:two2} is not constant, by part (c) of that proposition, and part (b) gives
+$d_1d_2/\gcd(d_1,d_2)^2\le(2+D_1(O_1))(2+D_1(O_2))\le16$. Finally $\Gamma'$ is not of kind (K3), because then
+$d'\le16$ by Proposition~\ref{prop:tree}(b).
 \end{proof}
 
 \begin{proof}[Proof of Corollary \ref{cor:reduce}]
@@ -563,6 +570,145 @@ vector of negative norm and $D_1(O_1),D_1(O_2)\le2$, then
 \end{equation}
 The first inequality says that $\det E^\zeta\ge0$, the second one that $\det(E_{ij})<0$.
 
+\begin{proposition}[two orbits: first restrictions]\label{prop:two2}
+Let $(C;\rho_1,\dots,\rho_k;\sigma)$ be a word of a hyperbolic $g\in\Op$ along its axis, with $\sigma$ not
+hyperbolic, and $O_1\cup O_2$ a minimal part of kind \emph{(K2)}, the orbits being named so that some letter
+$a\in O_1$ comes before some letter $b\in O_2$ in the word. With the notation above for $a$ and $b$, put
+$p=d_1/e$, $q=d_2/e$ and
+$F(l)=N_1(l)N_2(l)\sinh^2(el/2)-\mathcal V(l)\sinh(d_1l/2)\sinh(d_2l/2)$.
+\begin{itemize}
+\item[(a)] The isometry $s_as_b\sigma$ is hyperbolic, $F$ has exactly one zero $l^*>0$, $F<0$ on $(0,l^*)$ and
+$F>0$ on $(l^*,\infty)$, and $\lambda(g)\ge\lambda(s_as_b\sigma)=e^{l^*}$.
+\item[(b)] If $pq>(2+D_1(O_1))(2+D_1(O_2))$, in particular if $pq\ge17$, then $v$ is constant.
+\item[(c)] If $v$ is constant and $d_1d_2\ge5$, then $\lambda(g)>203/200$.
+\end{itemize}
+\end{proposition}
+\begin{proof}
+(a) With $x=e^{-l}$ the difference of the two sides of \eqref{eq:two} is $4x^{e+(d_1+d_2)/2}F(l)$. As $l\to0$
+we have $N_i(l)\to\Psi_i(1)=2-D_1(O_i)$ and $\mathcal V(l)\to S^2$ with $S=\sum_{n\bmod e}v(n)$, so
+$F(l)\sim\frac14e^2l^2\,[(2-D_1(O_1))(2-D_1(O_2))-pqS^2]$, which is negative by \eqref{eq:pos2}. As
+$l\to\infty$, $N_i(l)\sim e^{d_il/2}$ and $\mathcal V(l)\le S^2e^{(e-1)l}$, so $F(l)>0$. Hence $F$ has a zero
+$l^*>0$; by Proposition~\ref{prop:two}, $e^{l^*}$ is an eigenvalue of $s_as_b\sigma$. This isometry is
+hyperbolic and has only one eigenvalue of modulus larger than $1$, so the zero is unique. Finally $s_as_b\sigma$
+is a sub-word of $g$.
+
+(b) For $\zeta^e=1$, $\zeta\ne1$, \eqref{eq:pos2} and $|\hat u_i(\zeta)|\le D_1(O_i)$ give $|\hat v(\zeta)|<1$.
+So $\sum_{\zeta\ne1}|\hat v(\zeta)|^2<e-1$. By Parseval's formula this sum is
+$e\sum_nv(n)^2-S^2=\sum_{\{m,n\}}(v(m)-v(n))^2$, the sum being over the pairs of residues modulo $e$. If $v$ is
+not constant, at least $e-1$ pairs have $v(m)\ne v(n)$, and the sum is at least $e-1$, since $v$ has integer
+values.
+
+(c) Let $v=c\ge1$. Then $\mathcal V(l)=c^2\sinh^2(el/2)/\sinh^2(l/2)$, and in all cases
+$N_i(l)\le2\cosh(d_il/2)$. If $\lambda(g)\le203/200$, then $l^*\le l_0=\log(203/200)$ and $F(l_0)\ge0$ by
+(a), which gives $4\sinh^2(l_0/2)\ge\tanh(d_1l_0/2)\tanh(d_2l_0/2)$. This is false when $d_1d_2\ge5$: if
+$d_1\le d_2$, the right side is at least the first, the second or the third of the products below, according
+as $d_1=1$, $d_1=2$ or $d_1\ge3$, and
+\begin{gather*}
+4\sinh^2\frac{l_0}2<2.2168\cdot10^{-4},\qquad \tanh\frac{l_0}2\,\tanh\frac{5l_0}2>2.769\cdot10^{-4},\\
+\tanh l_0\,\tanh\frac{3l_0}2>3.324\cdot10^{-4},\qquad \tanh^2\frac{3l_0}2>4.985\cdot10^{-4}.
+\end{gather*}
+\end{proof}
+
+\section{Kind (K3): proof of Proposition \ref{prop:tree}(b)}\label{sec:K3}
+
+Let $\Gamma'$ be a minimal part of kind (K3). Its \emph{type} consists of the numbers $D_i=D_1(O_i)\in\{0,1\}$,
+of the numbers $B_{ij}$, and, for each pair with $(B_{ij},B_{ji})=(2,2)$, of the information whether the
+function $v$ of Remark~\ref{rem:K3} is $2$ at one point or $1$ at two points. By Remark~\ref{rem:K3} the pair
+$(B_{ij},B_{ji})$ is $(1,1)$, $(1,2)$, $(1,3)$, $(1,4)$ or $(2,2)$, up to order, when $D_i=D_j=0$; $(1,1)$ or
+$(1,2)$, up to order, when $D_i+D_j=1$; and $(1,1)$ when $D_i=D_j=1$. The sizes satisfy $d_iB_{ij}=d_jB_{ji}$,
+so $d_i=\delta d^0_i$, where $(d^0_i)$ is the solution in positive integers without common divisor and
+$\delta\ge1$ is an integer; the twist is $\delta\operatorname{lcm}(d^0_i)$. The type determines the matrix
+$M=(-\cos(\pi/m_{ij}))$ and the graph of the links. We give to an edge $\epsilon$ of this graph between $O_i$
+and $O_j$ the weight $c_\epsilon=\cos(\pi/m_{ij})$, or $\frac12$ for each of the two edges of a double edge,
+so that $M_{ij}=-\sum_\epsilon c_\epsilon$. For complex numbers $z_\epsilon$ of modulus $1$ let $M(z)$ be the
+Hermitian matrix with diagonal $1$ and $M(z)_{ij}=-\sum_\epsilon c_\epsilon z_\epsilon$ for $i<j$.
+
+\begin{lemma}\label{lem:gbound}
+Let $g$ be the greatest common divisor of the $e_i$, and $\omega=e^{2\pi i/g}$.
+\begin{itemize}
+\item[(a)] There are integers $t_\epsilon$ such that the matrix $M((\omega^{-kt_\epsilon})_\epsilon)$ is
+positive semidefinite for $k=1,\dots,g-1$.
+\item[(b)] Fix a spanning tree of the graph of the links and let $c$ run through the $b$ other edges. Let
+$-\kappa<0$ be the smallest eigenvalue of $M$, $u$ a unit eigenvector with positive entries for it, and
+$w_c=2c_cu_iu_j$ for an edge $c$ between $O_i$ and $O_j$. If $Q\ge2$ is an integer with
+$(\sum_cw_c)(1-\cos(2\pi/Q))<\kappa$, then $g\le Q^b$.
+\item[(c)] $g\,V_b\prod_c\min\bigl(\sqrt{\kappa/(2w_c)},\pi\bigr)\le(2\pi)^b$, where $V_b$ is the volume of the
+unit ball of $\R^b$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(a) Let $\zeta^g=1$. As in the proof of Proposition~\ref{prop:tree}(a), $I_\zeta$ is the set of all indices,
+$E^\zeta_{ii}=E_{ii}$ and $E^\zeta_{ij}=-(d_id_j/e_{ij})\sum_tv(t)\zeta^{-t}$. If $v$ is supported at one point
+$t_\epsilon$ this is $\zeta^{-t_\epsilon}E_{ij}$; if $v$ is $1$ at two points $t_\epsilon,t_{\epsilon'}$ it is
+$\frac12(\zeta^{-t_\epsilon}+\zeta^{-t_{\epsilon'}})E_{ij}$. So $\Delta E^\zeta\Delta=M((\zeta^{-t_\epsilon})_\epsilon)$
+with $\Delta=\operatorname{diag}(E_{ii}^{-1/2})$, and Lemma~\ref{lem:char} applies to $\zeta=\omega^k$.
+
+(b) Conjugating by diagonal unitary matrices we may suppose that $t_\epsilon=0$ on the tree. Then, with
+$z_c=e^{i\theta_c}$ on the other edges,
+\begin{equation}\label{eq:uMu}
+u^*M(z)u=-\kappa+\sum_cw_c(1-\cos\theta_c).
+\end{equation}
+The integers $t_c$ and $g$ have no common divisor: otherwise some $k$ with $0<k<g$ would give
+$\omega^{kt_c}=1$ for all $c$, and $M$ itself would be positive semidefinite. So the $g$ points
+$\theta(k)=(-2\pi kt_c/g)_c$ of the torus $(\R/2\pi\Z)^b$ are distinct. Suppose $g>Q^b$. By Dirichlet's
+theorem on simultaneous approximation there is an integer $1\le k\le Q^b$ such that every $kt_c/g$ is at a
+distance less than $1/Q$ from an integer. Then $0<k<g$, the $\theta_c(k)$ are less than $2\pi/Q\le\pi$ in
+absolute value modulo $2\pi$, and \eqref{eq:uMu} is negative at the point $\theta(k)$, against (a).
+
+(c) Let $V$ be the set of the $\theta\in(-\pi,\pi)^b$ with $\sum_cw_c(1-\cos\theta_c)<\kappa/4$. If
+$\theta(k)+V$ and $\theta(k')+V$ meet in the torus for some $k\not\equiv k'$ modulo $g$, then
+$\theta(k-k')=\theta'-\theta''$ with $\theta',\theta''\in V$; as $1-\cos(a-b)\le2(1-\cos a)+2(1-\cos b)$,
+formula \eqref{eq:uMu} is negative at the point $\theta(k-k')$, against (a). So the $g$ translates of $V$ are
+pairwise disjoint and $g\operatorname{vol}(V)\le(2\pi)^b$. Finally $1-\cos\theta\le\theta^2/2$, so $V$
+contains the ellipsoid $\sum_c\theta_c^2/a_c^2<1$ with $a_c=\min(\sqrt{\kappa/(2w_c)},\pi)$.
+\end{proof}
+
+\subsection*{The computation} Call a type \emph{of positive type} if its folded matrix
+$E=(d_i(2-D_i)\delta_{ij}-d_iB_{ij})$ is positive semidefinite, and \emph{hyperbolic} if $E$ is not positive
+semidefinite while its proper principal submatrices are. The type of a minimal part of kind (K3) is hyperbolic
+and connected. From a connected type which is hyperbolic or of positive type one can remove an orbit so that
+the rest is connected, and the rest is of positive type. So all the connected types of both sorts are obtained
+by adding one orbit at a time to connected types of positive type. An orbit joined to five others gives a
+principal submatrix with six orbits which is not positive semidefinite (the five weights are at least
+$\frac12$, so the sum of their squares exceeds $1$); so the new orbit is joined to at most four orbits as soon
+as there are seven orbits or more.
+
+The program \texttt{k3\_types.py} does this with exact arithmetic (the inertia of an integer symmetric matrix
+is read from the signs of the coefficients of its characteristic polynomial). There are
+$9,14,16,18,17,18,18,17$ connected types of positive type with $2,\dots,9$ orbits, and
+$92,68,30,27,5,6,6,5$ hyperbolic types with $3,\dots,10$ orbits: $239$ in all. With the two ways of realising
+each pair $(2,2)$ this makes $272$ types; the graph of the links is a tree for $180$ of them and has a cycle
+for $92$.
+
+For each of the $272$ types the program computes the bound $G$ for $g$ given by Lemma~\ref{lem:gbound}(b)
+and (c); $G=1$ for a tree, by Proposition~\ref{prop:tree}(a). For every $\delta\le2G$ (one has
+$g\ge\delta/2$) it computes $g$ and, when $1<g\le G$, searches all the families $(t_c)$ of integers modulo $g$
+without common divisor with $g$, up to multiplication by the units modulo $g$, for one which satisfies
+Lemma~\ref{lem:gbound}(a). The matrices are tested in floating point, and a family is rejected only when a
+smallest eigenvalue (for three orbits, a principal minor) is below $-10^{-9}$. The largest values are as
+follows.
+\begin{center}
+\begin{tabular}{c|cc|cc|cc}
+orbits & \multicolumn{2}{c|}{number of types} & \multicolumn{2}{c|}{largest twist} & \multicolumn{2}{c}{with a cycle}\\
+ & tree & cycle & tree & cycle & largest $G$ & largest $g$\\\hline
+$3$ & $63$ & $62$ & $16$ & $9$ & $140$ & $9$\\
+$4$ & $50$ & $18$ & $9$ & $8$ & $59$ & $6$\\
+$5$ & $23$ & $7$ & $4$ & $4$ & $22$ & $4$\\
+$6$ & $25$ & $2$ & $4$ & $4$ & $7$ & $3$\\
+$7$ & $4$ & $1$ & $2$ & $3$ & $7$ & $3$\\
+$8$ & $5$ & $1$ & $2$ & $2$ & $7$ & $2$\\
+$9$ & $5$ & $1$ & $2$ & $2$ & $7$ & $2$\\
+$10$ & $5$ & $0$ & $2$ & -- & -- & --
+\end{tabular}
+\end{center}
+So the twist of a minimal part of kind (K3) is at most $16$, which proves Proposition~\ref{prop:tree}(b).
+
+A second program, \texttt{k3\_direct.py}, does not use Lemma~\ref{lem:char}. It finds again the $92$
+hyperbolic types with three orbits, by listing all the possibilities. Then, for each of the $272$ types and
+each size with twist at most $36$ (at most $30$, $20$, $12$ when the graph of the links has $2$, $3$, $4$
+independent cycles), it builds every configuration of roots of this type, with its full Gram matrix, and keeps
+those with exactly one negative eigenvalue; $265\,845$ configurations were built. The sizes which occur are
+always among those allowed by the first program, and the largest twist which occurs is $16$.
 \section{Computations}\label{sec:data}
 
 The programs and their outputs are in the repository named at the end. The matrices of the isometries are
@@ -641,13 +787,8 @@ These lists are not complete: they do not contain the configurations with $e>40$
 $17\le e\le40$ and between $5$ and $e-5$ links; and a value of $v$ larger than $1$ is allowed only for
 $e\le7$.
 
-\subsection*{Three and four orbits} Two surveys of configurations of kind (K3) whose graph of links is not a tree. For three orbits of the same size $d\le48$ of pairwise orthogonal roots, each
-root having $0$, $1$ or $2$ neighbours in each of the two other orbits
-(\texttt{three\_families\_survey.py}), the configurations whose folded matrix is not positive semidefinite and
-which satisfy the conditions of Lemma~\ref{lem:char} have $d\in\{2,3,4,5,6,8,9\}$. For four such orbits with
-one neighbour along each edge of the diagram and $d\le30$ (\texttt{four\_families\_survey.py}; the diagrams
-are a triangle with a pendant vertex, the complete graph minus an edge, and the complete graph) they have
-$d\in\{2,3,4,6\}$.
+\subsection*{Three to ten orbits} See Section~\ref{sec:K3}. The surveys of version~1 for three and four orbits
+of equal sizes are contained in that computation.
 
 \subsection*{Lean} The file \texttt{SalemLean/Words.lean} of \url{https://github.com/elezior/salem-lean}
 contains, checked by the Lean kernel: the case $k=1$ and the algebraic step for $k$ letters of the proof of
@@ -661,16 +802,6 @@ Lemma~\ref{lem:alpha2} and Theorem~\ref{thm:pairs}. The theorems of this note ar
 The letters depend on the chamber, but the statements above hold for every word along the axis. For the
 pairs without positive coefficient the word can be taken with one letter
 \cite{SalemUnsigned,SalemTwist}; the positive coefficients are what produces several letters.
-\end{remark}
-
-\begin{remark}
-For a part of kind (K3) whose graph of links is not a tree, the proof of Proposition~\ref{prop:tree} shows
-that, for every root of unity $\zeta\ne1$ whose order divides all the $e_i$, the Hermitian matrix obtained
-from $(E_{ij})$ by multiplying the contribution of each edge of the graph of the links by a power of $\zeta$
-is positive semidefinite, while $(E_{ij})$ itself is not. These powers can be removed along a spanning tree,
-and what remains is one root of unity for each independent cycle of the graph. So the common divisor of the $e_i$ is restricted by the diagram. I have not
-tried to make this into a bound here; the surveys of Section~\ref{sec:data} suggest that the twists of the
-parts of kind (K3) are small.
 \end{remark}
 
 \subsection*{Acknowledgements} The computations and the writing were carried out with the assistance of an AI

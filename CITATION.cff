@@ -9,7 +9,7 @@ doi: 10.5281/zenodo.25390906
 url: "https://doi.org/10.5281/zenodo.25390906"
 repository-code: "https://github.com/elezior/salem-words"
 license: Apache-2.0
-version: "1"
+version: "2"
 date-released: 2026-12-19
 keywords:
   - Salem numbers

@@ -1,0 +1,123 @@
+﻿=== Part 1: types of positive type and hyperbolic types
+   n =  2: positive type    9, hyperbolic    0   (0 s)
+   n =  3: positive type   14, hyperbolic   92   (0 s)
+   n =  4: positive type   16, hyperbolic   68   (0 s)
+   n =  5: positive type   18, hyperbolic   30   (0 s)
+   n =  6: positive type   17, hyperbolic   27   (0 s)
+   n =  7: positive type   18, hyperbolic    5   (0 s)
+   n =  8: positive type   18, hyperbolic    6   (0 s)
+   n =  9: positive type   17, hyperbolic    6   (1 s)
+   n = 10: positive type    0, hyperbolic    5   (1 s)
+=== Part 2: hyperbolic types, sizes and twists
+      ... 95 types done, last: n=3 b1=4 gmax=140 (86 s)
+   n =  3 done (86 s)
+   n =  4 done (87 s)
+   n =  5 done (87 s)
+   n =  6 done (87 s)
+   n =  7 done (87 s)
+   n =  8 done (87 s)
+   n =  9 done (87 s)
+   n = 10 done (87 s)
+hyperbolic types (with the two realisations of each link (2,2)): 272; trees of links: 180; with a cycle: 92
+   n =  3: trees   63 (largest twist 16), with a cycle   62 (largest twist 9, largest bound on g 140, largest g found 9)
+   n =  4: trees   50 (largest twist 9), with a cycle   18 (largest twist 8, largest bound on g 59, largest g found 6)
+   n =  5: trees   23 (largest twist 4), with a cycle    7 (largest twist 4, largest bound on g 22, largest g found 4)
+   n =  6: trees   25 (largest twist 4), with a cycle    2 (largest twist 4, largest bound on g 7, largest g found 3)
+   n =  7: trees    4 (largest twist 2), with a cycle    1 (largest twist 3, largest bound on g 7, largest g found 3)
+   n =  8: trees    5 (largest twist 2), with a cycle    1 (largest twist 2, largest bound on g 7, largest g found 2)
+   n =  9: trees    5 (largest twist 2), with a cycle    1 (largest twist 2, largest bound on g 7, largest g found 2)
+   n = 10: trees    5 (largest twist 2), with a cycle    0 (largest twist 0, largest bound on g 0, largest g found 0)
+pairs (type, sizes) with twist >= 33: 0; of which alpha < A(twist) (not excluded by the beta bound): 0
+all hyperbolic types with a cycle:
+   n=3 D=[0, 0, 0] d0=[1, 1, 1] b1=3 gmax=60 alpha=3.3723 max twist 9  (delta, g, twist): [(1, 1, 1), (2, 2, 2), (3, 3, 3), (4, 4, 4), (5, 5, 5), (6, 6, 6), (9, 9, 9)]  edges=[(0, 1, 3, ''), (0, 2, 'inf', 'two'), (1, 2, 'inf', 'two')]
+   n=3 D=[0, 0, 0] d0=[1, 3, 3] b1=1 gmax=4 alpha=2.6458 max twist 9  (delta, g, twist): [(1, 1, 3), (2, 2, 6), (3, 3, 9)]  edges=[(0, 1, 6, ''), (1, 2, 'inf', 'two')]
+   n=3 D=[0, 0, 0] d0=[1, 3, 3] b1=2 gmax=10 alpha=3.6458 max twist 9  (delta, g, twist): [(1, 1, 3), (2, 2, 6), (3, 3, 9)]  edges=[(0, 1, 6, ''), (0, 2, 6, ''), (1, 2, 'inf', 'two')]
+   n=3 D=[0, 0, 0] d0=[1, 3, 1] b1=1 gmax=4 alpha=2.6458 max twist 9  (delta, g, twist): [(1, 1, 3), (2, 2, 6), (3, 3, 9)]  edges=[(0, 1, 6, ''), (0, 2, 'inf', 'two')]
+   n=3 D=[0, 0, 0] d0=[1, 3, 1] b1=2 gmax=13 alpha=3.6458 max twist 9  (delta, g, twist): [(1, 1, 3), (2, 2, 6), (3, 3, 9)]  edges=[(0, 1, 6, ''), (0, 2, 'inf', 'two'), (1, 2, 6, '')]
+   n=3 D=[0, 0, 0] d0=[1, 1, 1] b1=2 gmax=27 alpha=2.7321 max twist 8  (delta, g, twist): [(1, 1, 1), (2, 2, 2), (3, 3, 3), (4, 4, 4), (5, 5, 5), (6, 6, 6), (8, 8, 8)]  edges=[(0, 1, 3, ''), (0, 2, 3, ''), (1, 2, 'inf', 'two')]
+   n=3 D=[0, 0, 0] d0=[1, 2, 2] b1=1 gmax=5 alpha=2.4495 max twist 8  (delta, g, twist): [(1, 1, 2), (2, 2, 4), (3, 3, 6), (4, 4, 8)]  edges=[(0, 1, 4, ''), (1, 2, 'inf', 'two')]
+   n=3 D=[0, 0, 0] d0=[1, 2, 2] b1=2 gmax=14 alpha=3.2361 max twist 8  (delta, g, twist): [(1, 1, 2), (2, 2, 4), (3, 3, 6), (4, 4, 8)]  edges=[(0, 1, 4, ''), (0, 2, 4, ''), (1, 2, 'inf', 'two')]
+   n=3 D=[0, 0, 0] d0=[2, 4, 1] b1=1 gmax=4 alpha=3.2361 max twist 8  (delta, g, twist): [(1, 1, 4), (2, 2, 8)]  edges=[(0, 1, 4, ''), (0, 2, 4, ''), (1, 2, 'inf', '')]
+   n=3 D=[0, 0, 0] d0=[1, 2, 1] b1=1 gmax=5 alpha=2.4495 max twist 8  (delta, g, twist): [(1, 1, 2), (2, 2, 4), (3, 3, 6), (4, 4, 8)]  edges=[(0, 1, 4, ''), (0, 2, 'inf', 'two')]
+   n=3 D=[0, 0, 0] d0=[1, 2, 1] b1=2 gmax=16 alpha=3.2361 max twist 8  (delta, g, twist): [(1, 1, 2), (2, 2, 4), (3, 3, 6), (4, 4, 8)]  edges=[(0, 1, 4, ''), (0, 2, 'inf', 'two'), (1, 2, 4, '')]
+   n=3 D=[0, 0, 1] d0=[1, 2, 1] b1=1 gmax=4 alpha=2.9354 max twist 8  (delta, g, twist): [(2, 1, 4), (4, 2, 8)]  edges=[(0, 1, 4, ''), (0, 2, 4, ''), (1, 2, 'inf', '')]
+   n=3 D=[0, 0, 0] d0=[1, 4, 4] b1=1 gmax=4 alpha=2.8284 max twist 8  (delta, g, twist): [(1, 1, 4), (2, 2, 8)]  edges=[(0, 1, 'inf', ''), (1, 2, 'inf', 'two')]
+   n=3 D=[0, 0, 0] d0=[1, 4, 4] b1=1 gmax=3 alpha=4.0000 max twist 8  (delta, g, twist): [(1, 1, 4), (2, 2, 8)]  edges=[(0, 1, 'inf', ''), (0, 2, 'inf', ''), (1, 2, 'inf', '')]
+   n=3 D=[0, 0, 0] d0=[1, 4, 4] b1=2 gmax=8 alpha=4.0000 max twist 8  (delta, g, twist): [(1, 1, 4), (2, 2, 8)]  edges=[(0, 1, 'inf', ''), (0, 2, 'inf', ''), (1, 2, 'inf', 'two')]
+   n=3 D=[0, 0, 0] d0=[1, 4, 1] b1=1 gmax=4 alpha=2.8284 max twist 8  (delta, g, twist): [(1, 1, 4), (2, 2, 8)]  edges=[(0, 1, 'inf', ''), (0, 2, 'inf', 'two')]
+   n=3 D=[0, 0, 0] d0=[1, 4, 1] b1=1 gmax=3 alpha=4.0000 max twist 8  (delta, g, twist): [(1, 1, 4), (2, 2, 8)]  edges=[(0, 1, 'inf', ''), (0, 2, 'inf', ''), (1, 2, 'inf', '')]
+   n=3 D=[0, 0, 0] d0=[1, 4, 1] b1=2 gmax=11 alpha=4.0000 max twist 8  (delta, g, twist): [(1, 1, 4), (2, 2, 8)]  edges=[(0, 1, 'inf', ''), (0, 2, 'inf', 'two'), (1, 2, 'inf', '')]
+   n=3 D=[0, 0, 1] d0=[1, 4, 2] b1=1 gmax=3 alpha=3.5616 max twist 8  (delta, g, twist): [(1, 1, 4), (2, 2, 8)]  edges=[(0, 1, 'inf', ''), (0, 2, 'inf', ''), (1, 2, 'inf', '')]
+   n=3 D=[0, 0, 0] d0=[1, 1, 1] b1=2 gmax=21 alpha=2.8284 max twist 8  (delta, g, twist): [(1, 1, 1), (2, 2, 2), (3, 3, 3), (4, 4, 4), (5, 5, 5), (6, 6, 6), (8, 8, 8)]  edges=[(0, 1, 'inf', 'two'), (1, 2, 'inf', 'two')]
+   n=3 D=[0, 0, 0] d0=[1, 1, 1] b1=4 gmax=140 alpha=4.0000 max twist 8  (delta, g, twist): [(1, 1, 1), (2, 2, 2), (3, 3, 3), (4, 4, 4), (5, 5, 5), (6, 6, 6), (8, 8, 8)]  edges=[(0, 1, 'inf', 'two'), (0, 2, 'inf', 'two'), (1, 2, 'inf', 'two')]
+   n=3 D=[0, 0, 1] d0=[1, 1, 1] b1=1 gmax=5 alpha=2.3914 max twist 8  (delta, g, twist): [(2, 1, 2), (4, 2, 4), (6, 3, 6), (8, 4, 8)]  edges=[(0, 1, 'inf', 'two'), (1, 2, 4, '')]
+   n=3 D=[0, 0, 1] d0=[2, 2, 1] b1=1 gmax=4 alpha=2.6813 max twist 8  (delta, g, twist): [(2, 1, 4), (4, 2, 8)]  edges=[(0, 1, 'inf', 'two'), (1, 2, 'inf', '')]
+   n=3 D=[0, 0, 1] d0=[1, 1, 1] b1=2 gmax=16 alpha=3.0000 max twist 8  (delta, g, twist): [(2, 1, 2), (4, 2, 4), (6, 3, 6), (8, 4, 8)]  edges=[(0, 1, 'inf', 'two'), (0, 2, 4, ''), (1, 2, 4, '')]
+   n=3 D=[0, 0, 1] d0=[2, 2, 1] b1=1 gmax=3 alpha=3.5616 max twist 8  (delta, g, twist): [(2, 1, 4), (4, 2, 8)]  edges=[(0, 1, 'inf', ''), (0, 2, 'inf', ''), (1, 2, 'inf', '')]
+   n=3 D=[0, 0, 1] d0=[2, 2, 1] b1=2 gmax=11 alpha=3.5616 max twist 8  (delta, g, twist): [(2, 1, 4), (4, 2, 8)]  edges=[(0, 1, 'inf', 'two'), (0, 2, 'inf', ''), (1, 2, 'inf', '')]
+   n=3 D=[0, 1, 1] d0=[2, 1, 1] b1=1 gmax=3 alpha=3.2361 max twist 8  (delta, g, twist): [(2, 1, 4), (4, 2, 8)]  edges=[(0, 1, 'inf', ''), (0, 2, 'inf', ''), (1, 2, 'inf', '')]
+   n=3 D=[0, 0, 0] d0=[1, 1, 1] b1=1 gmax=8 alpha=2.2361 max twist 6  (delta, g, twist): [(1, 1, 1), (2, 2, 2), (3, 3, 3), (4, 4, 4), (5, 5, 5), (6, 6, 6)]  edges=[(0, 1, 3, ''), (1, 2, 'inf', 'two')]
+   n=3 D=[0, 0, 0] d0=[1, 1, 2] b1=1 gmax=5 alpha=2.5616 max twist 6  (delta, g, twist): [(1, 1, 2), (2, 2, 4), (3, 3, 6)]  edges=[(0, 1, 3, ''), (0, 2, 4, ''), (1, 2, 4, '')]
+   n=3 D=[0, 0, 0] d0=[2, 2, 1] b1=1 gmax=5 alpha=2.5616 max twist 6  (delta, g, twist): [(1, 1, 2), (2, 2, 4), (3, 3, 6)]  edges=[(0, 1, 3, ''), (0, 2, 4, ''), (1, 2, 4, '')]
+   n=3 D=[0, 0, 0] d0=[1, 1, 3] b1=1 gmax=4 alpha=3.0000 max twist 6  (delta, g, twist): [(1, 1, 3), (2, 2, 6)]  edges=[(0, 1, 3, ''), (0, 2, 6, ''), (1, 2, 6, '')]
+   n=3 D=[0, 0, 0] d0=[3, 3, 1] b1=1 gmax=4 alpha=3.0000 max twist 6  (delta, g, twist): [(1, 1, 3), (2, 2, 6)]  edges=[(0, 1, 3, ''), (0, 2, 6, ''), (1, 2, 6, '')]
+   n=3 D=[0, 0, 1] d0=[1, 1, 1] b1=1 gmax=5 alpha=2.4142 max twist 6  (delta, g, twist): [(2, 1, 2), (4, 2, 4), (6, 3, 6)]  edges=[(0, 1, 3, ''), (0, 2, 4, ''), (1, 2, 4, '')]
+   n=3 D=[0, 0, 0] d0=[1, 3, 3] b1=1 gmax=4 alpha=3.6458 max twist 6  (delta, g, twist): [(1, 1, 3), (2, 2, 6)]  edges=[(0, 1, 6, ''), (0, 2, 6, ''), (1, 2, 'inf', '')]
+   n=3 D=[0, 0, 0] d0=[1, 3, 1] b1=1 gmax=3 alpha=3.6458 max twist 6  (delta, g, twist): [(1, 1, 3), (2, 2, 6)]  edges=[(0, 1, 6, ''), (0, 2, 'inf', ''), (1, 2, 6, '')]
+   n=3 D=[0, 0, 0] d0=[1, 1, 4] b1=1 gmax=4 alpha=3.3723 max twist 4  (delta, g, twist): [(1, 1, 4)]  edges=[(0, 1, 3, ''), (0, 2, 'inf', ''), (1, 2, 'inf', '')]
+   n=3 D=[0, 0, 0] d0=[4, 4, 1] b1=1 gmax=4 alpha=3.3723 max twist 4  (delta, g, twist): [(1, 1, 4)]  edges=[(0, 1, 3, ''), (0, 2, 'inf', ''), (1, 2, 'inf', '')]
+   n=3 D=[0, 0, 1] d0=[2, 2, 1] b1=1 gmax=4 alpha=3.0000 max twist 4  (delta, g, twist): [(2, 1, 4)]  edges=[(0, 1, 3, ''), (0, 2, 'inf', ''), (1, 2, 'inf', '')]
+   n=3 D=[0, 0, 0] d0=[1, 2, 2] b1=1 gmax=4 alpha=3.2361 max twist 4  (delta, g, twist): [(1, 1, 2), (2, 2, 4)]  edges=[(0, 1, 4, ''), (0, 2, 4, ''), (1, 2, 'inf', '')]
+   n=3 D=[0, 0, 0] d0=[1, 2, 1] b1=1 gmax=3 alpha=3.2361 max twist 4  (delta, g, twist): [(1, 1, 2), (2, 2, 4)]  edges=[(0, 1, 4, ''), (0, 2, 'inf', ''), (1, 2, 4, '')]
+   n=3 D=[0, 0, 1] d0=[1, 2, 2] b1=1 gmax=3 alpha=2.9354 max twist 4  (delta, g, twist): [(1, 1, 2), (2, 2, 4)]  edges=[(0, 1, 4, ''), (0, 2, 'inf', ''), (1, 2, 4, '')]
+   n=3 D=[0, 0, 0] d0=[1, 1, 1] b1=3 gmax=45 alpha=4.0000 max twist 4  (delta, g, twist): [(1, 1, 1), (2, 2, 2), (4, 4, 4)]  edges=[(0, 1, 'inf', 'two'), (0, 2, 'inf', 'two'), (1, 2, 'inf', '')]
+   n=3 D=[0, 0, 0] d0=[1, 1, 1] b1=3 gmax=32 alpha=4.0000 max twist 4  (delta, g, twist): [(1, 1, 1), (2, 2, 2), (4, 4, 4)]  edges=[(0, 1, 'inf', 'two'), (0, 2, 'inf', ''), (1, 2, 'inf', 'two')]
+   n=3 D=[0, 0, 0] d0=[1, 1, 1] b1=3 gmax=32 alpha=4.0000 max twist 4  (delta, g, twist): [(1, 1, 1), (2, 2, 2), (4, 4, 4)]  edges=[(0, 1, 'inf', ''), (0, 2, 'inf', 'two'), (1, 2, 'inf', 'two')]
+   n=3 D=[0, 0, 1] d0=[1, 1, 2] b1=1 gmax=4 alpha=2.6813 max twist 4  (delta, g, twist): [(1, 1, 2), (2, 2, 4)]  edges=[(0, 1, 'inf', 'two'), (1, 2, 'inf', '')]
+   n=3 D=[0, 0, 1] d0=[1, 1, 1] b1=1 gmax=3 alpha=3.0000 max twist 4  (delta, g, twist): [(2, 1, 2), (4, 2, 4)]  edges=[(0, 1, 'inf', ''), (0, 2, 4, ''), (1, 2, 4, '')]
+   n=3 D=[0, 0, 1] d0=[1, 1, 2] b1=1 gmax=3 alpha=3.5616 max twist 4  (delta, g, twist): [(1, 1, 2), (2, 2, 4)]  edges=[(0, 1, 'inf', ''), (0, 2, 'inf', ''), (1, 2, 'inf', '')]
+   n=3 D=[0, 0, 1] d0=[1, 1, 2] b1=2 gmax=11 alpha=3.5616 max twist 4  (delta, g, twist): [(1, 1, 2), (2, 2, 4)]  edges=[(0, 1, 'inf', 'two'), (0, 2, 'inf', ''), (1, 2, 'inf', '')]
+   n=3 D=[0, 1, 1] d0=[1, 1, 1] b1=1 gmax=4 alpha=2.7321 max twist 4  (delta, g, twist): [(2, 1, 2), (4, 2, 4)]  edges=[(0, 1, 4, ''), (0, 2, 4, ''), (1, 2, 'inf', '')]
+   n=3 D=[0, 1, 1] d0=[1, 2, 2] b1=1 gmax=3 alpha=3.2361 max twist 4  (delta, g, twist): [(1, 1, 2), (2, 2, 4)]  edges=[(0, 1, 'inf', ''), (0, 2, 'inf', ''), (1, 2, 'inf', '')]
+   n=3 D=[1, 1, 1] d0=[1, 1, 1] b1=1 gmax=3 alpha=3.0000 max twist 4  (delta, g, twist): [(2, 1, 2), (4, 2, 4)]  edges=[(0, 1, 'inf', ''), (0, 2, 'inf', ''), (1, 2, 'inf', '')]
+   n=3 D=[0, 0, 0] d0=[1, 1, 1] b1=2 gmax=18 alpha=3.3723 max twist 3  (delta, g, twist): [(1, 1, 1), (3, 3, 3)]  edges=[(0, 1, 3, ''), (0, 2, 'inf', 'two'), (1, 2, 'inf', '')]
+   n=3 D=[0, 0, 0] d0=[1, 1, 1] b1=2 gmax=12 alpha=3.3723 max twist 3  (delta, g, twist): [(1, 1, 1), (3, 3, 3)]  edges=[(0, 1, 3, ''), (0, 2, 'inf', ''), (1, 2, 'inf', 'two')]
+   n=3 D=[0, 0, 0] d0=[1, 1, 1] b1=1 gmax=6 alpha=2.7321 max twist 2  (delta, g, twist): [(1, 1, 1), (2, 2, 2)]  edges=[(0, 1, 3, ''), (0, 2, 3, ''), (1, 2, 'inf', '')]
+   n=3 D=[0, 0, 1] d0=[1, 1, 2] b1=1 gmax=4 alpha=3.0000 max twist 2  (delta, g, twist): [(1, 1, 2)]  edges=[(0, 1, 3, ''), (0, 2, 'inf', ''), (1, 2, 'inf', '')]
+   n=3 D=[0, 0, 0] d0=[1, 1, 1] b1=1 gmax=4 alpha=2.8284 max twist 2  (delta, g, twist): [(1, 1, 1), (2, 2, 2)]  edges=[(0, 1, 'inf', 'two'), (1, 2, 'inf', '')]
+   n=3 D=[0, 0, 0] d0=[1, 1, 1] b1=1 gmax=4 alpha=2.8284 max twist 2  (delta, g, twist): [(1, 1, 1), (2, 2, 2)]  edges=[(0, 1, 'inf', ''), (1, 2, 'inf', 'two')]
+   n=3 D=[0, 0, 0] d0=[1, 1, 1] b1=1 gmax=3 alpha=4.0000 max twist 2  (delta, g, twist): [(1, 1, 1), (2, 2, 2)]  edges=[(0, 1, 'inf', ''), (0, 2, 'inf', ''), (1, 2, 'inf', '')]
+   n=3 D=[0, 0, 0] d0=[1, 1, 1] b1=2 gmax=11 alpha=4.0000 max twist 2  (delta, g, twist): [(1, 1, 1), (2, 2, 2)]  edges=[(0, 1, 'inf', 'two'), (0, 2, 'inf', ''), (1, 2, 'inf', '')]
+   n=3 D=[0, 0, 0] d0=[1, 1, 1] b1=2 gmax=11 alpha=4.0000 max twist 2  (delta, g, twist): [(1, 1, 1), (2, 2, 2)]  edges=[(0, 1, 'inf', ''), (0, 2, 'inf', 'two'), (1, 2, 'inf', '')]
+   n=3 D=[0, 0, 0] d0=[1, 1, 1] b1=2 gmax=8 alpha=4.0000 max twist 2  (delta, g, twist): [(1, 1, 1), (2, 2, 2)]  edges=[(0, 1, 'inf', ''), (0, 2, 'inf', ''), (1, 2, 'inf', 'two')]
+   n=3 D=[0, 0, 0] d0=[1, 1, 1] b1=1 gmax=4 alpha=3.3723 max twist 1  (delta, g, twist): [(1, 1, 1)]  edges=[(0, 1, 3, ''), (0, 2, 'inf', ''), (1, 2, 'inf', '')]
+   n=4 D=[0, 0, 0, 0] d0=[1, 2, 4, 2] b1=1 gmax=4 alpha=2.8284 max twist 8  (delta, g, twist): [(1, 1, 4), (2, 2, 8)]  edges=[(0, 1, 4, ''), (0, 3, 4, ''), (1, 2, 4, ''), (2, 3, 4, '')]
+   n=4 D=[0, 0, 0, 1] d0=[1, 2, 1, 1] b1=1 gmax=4 alpha=2.6813 max twist 8  (delta, g, twist): [(2, 1, 4), (4, 2, 8)]  edges=[(0, 1, 4, ''), (0, 3, 4, ''), (1, 2, 4, ''), (2, 3, 4, '')]
+   n=4 D=[0, 0, 0, 0] d0=[1, 1, 1, 1] b1=2 gmax=24 alpha=2.5616 max twist 6  (delta, g, twist): [(1, 1, 1), (2, 2, 2), (3, 3, 3), (4, 4, 4), (6, 6, 6)]  edges=[(0, 1, 3, ''), (0, 3, 3, ''), (1, 2, 3, ''), (1, 3, 3, ''), (2, 3, 3, '')]
+   n=4 D=[0, 0, 0, 0] d0=[1, 1, 2, 1] b1=1 gmax=5 alpha=2.3429 max twist 6  (delta, g, twist): [(1, 1, 2), (2, 2, 4), (3, 3, 6)]  edges=[(0, 1, 3, ''), (0, 3, 3, ''), (1, 2, 4, ''), (1, 3, 3, '')]
+   n=4 D=[0, 0, 0, 0] d0=[2, 2, 1, 2] b1=1 gmax=5 alpha=2.3429 max twist 6  (delta, g, twist): [(1, 1, 2), (2, 2, 4), (3, 3, 6)]  edges=[(0, 1, 3, ''), (0, 3, 3, ''), (1, 2, 4, ''), (1, 3, 3, '')]
+   n=4 D=[0, 0, 0, 0] d0=[1, 1, 3, 3] b1=1 gmax=3 alpha=2.7321 max twist 6  (delta, g, twist): [(1, 1, 3), (2, 2, 6)]  edges=[(0, 1, 3, ''), (0, 3, 6, ''), (1, 2, 6, ''), (2, 3, 3, '')]
+   n=4 D=[0, 0, 0, 1] d0=[1, 1, 1, 1] b1=1 gmax=5 alpha=2.3028 max twist 6  (delta, g, twist): [(2, 1, 2), (4, 2, 4), (6, 3, 6)]  edges=[(0, 1, 3, ''), (0, 2, 3, ''), (1, 2, 3, ''), (2, 3, 4, '')]
+   n=4 D=[0, 0, 0, 0] d0=[1, 1, 1, 1] b1=1 gmax=7 alpha=2.1701 max twist 4  (delta, g, twist): [(1, 1, 1), (2, 2, 2), (3, 3, 3), (4, 4, 4)]  edges=[(0, 1, 3, ''), (1, 2, 3, ''), (1, 3, 3, ''), (2, 3, 3, '')]
+   n=4 D=[0, 0, 0, 0] d0=[1, 1, 1, 2] b1=1 gmax=5 alpha=2.4495 max twist 4  (delta, g, twist): [(1, 1, 2), (2, 2, 4)]  edges=[(0, 1, 3, ''), (0, 3, 4, ''), (1, 2, 3, ''), (2, 3, 4, '')]
+   n=4 D=[0, 0, 0, 0] d0=[2, 2, 2, 1] b1=1 gmax=5 alpha=2.4495 max twist 4  (delta, g, twist): [(1, 1, 2), (2, 2, 4)]  edges=[(0, 1, 3, ''), (0, 3, 4, ''), (1, 2, 3, ''), (2, 3, 4, '')]
+   n=4 D=[0, 0, 0, 1] d0=[1, 1, 1, 1] b1=1 gmax=5 alpha=2.3429 max twist 4  (delta, g, twist): [(2, 1, 2), (4, 2, 4)]  edges=[(0, 1, 3, ''), (0, 3, 4, ''), (1, 2, 3, ''), (2, 3, 4, '')]
+   n=4 D=[0, 0, 0, 0] d0=[1, 1, 2, 2] b1=1 gmax=4 alpha=2.4142 max twist 4  (delta, g, twist): [(1, 1, 2), (2, 2, 4)]  edges=[(0, 1, 3, ''), (0, 3, 4, ''), (1, 2, 4, ''), (2, 3, 3, '')]
+   n=4 D=[0, 0, 0, 0] d0=[1, 1, 1, 1] b1=3 gmax=59 alpha=3.0000 max twist 4  (delta, g, twist): [(1, 1, 1), (2, 2, 2), (3, 3, 3), (4, 4, 4)]  edges=[(0, 1, 3, ''), (0, 2, 3, ''), (0, 3, 3, ''), (1, 2, 3, ''), (1, 3, 3, ''), (2, 3, 3, '')]
+   n=4 D=[0, 0, 0, 0] d0=[1, 2, 1, 2] b1=1 gmax=4 alpha=2.8284 max twist 4  (delta, g, twist): [(1, 1, 2), (2, 2, 4)]  edges=[(0, 1, 4, ''), (0, 3, 4, ''), (1, 2, 4, ''), (2, 3, 4, '')]
+   n=4 D=[0, 0, 0, 1] d0=[1, 2, 2, 2] b1=1 gmax=4 alpha=2.6813 max twist 4  (delta, g, twist): [(1, 1, 2), (2, 2, 4)]  edges=[(0, 1, 4, ''), (0, 2, 4, ''), (1, 3, 4, ''), (2, 3, 4, '')]
+   n=4 D=[0, 1, 0, 1] d0=[1, 1, 1, 1] b1=1 gmax=4 alpha=2.5616 max twist 4  (delta, g, twist): [(2, 1, 2), (4, 2, 4)]  edges=[(0, 1, 4, ''), (0, 3, 4, ''), (1, 2, 4, ''), (2, 3, 4, '')]
+   n=4 D=[0, 0, 0, 0] d0=[1, 1, 3, 1] b1=1 gmax=4 alpha=2.5141 max twist 3  (delta, g, twist): [(1, 1, 3)]  edges=[(0, 1, 3, ''), (0, 3, 3, ''), (1, 2, 6, ''), (1, 3, 3, '')]
+   n=4 D=[0, 0, 0, 0] d0=[3, 3, 1, 3] b1=1 gmax=4 alpha=2.5141 max twist 3  (delta, g, twist): [(1, 1, 3)]  edges=[(0, 1, 3, ''), (0, 3, 3, ''), (1, 2, 6, ''), (1, 3, 3, '')]
+   n=5 D=[0, 0, 0, 0, 0] d0=[1, 1, 1, 1, 1] b1=1 gmax=7 alpha=2.1358 max twist 4  (delta, g, twist): [(1, 1, 1), (2, 2, 2), (3, 3, 3), (4, 4, 4)]  edges=[(0, 1, 3, ''), (1, 2, 3, ''), (1, 4, 3, ''), (2, 3, 3, ''), (3, 4, 3, '')]
+   n=5 D=[0, 0, 0, 0, 0] d0=[1, 1, 1, 2, 1] b1=1 gmax=5 alpha=2.2882 max twist 4  (delta, g, twist): [(1, 1, 2), (2, 2, 4)]  edges=[(0, 1, 3, ''), (0, 4, 3, ''), (1, 2, 3, ''), (2, 3, 4, ''), (2, 4, 3, '')]
+   n=5 D=[0, 0, 0, 0, 0] d0=[1, 1, 1, 2, 2] b1=1 gmax=5 alpha=2.3429 max twist 4  (delta, g, twist): [(1, 1, 2), (2, 2, 4)]  edges=[(0, 1, 3, ''), (0, 4, 4, ''), (1, 2, 3, ''), (2, 3, 4, ''), (3, 4, 3, '')]
+   n=5 D=[0, 0, 0, 0, 0] d0=[2, 2, 2, 1, 2] b1=1 gmax=5 alpha=2.2882 max twist 4  (delta, g, twist): [(1, 1, 2), (2, 2, 4)]  edges=[(0, 1, 3, ''), (0, 4, 3, ''), (1, 2, 3, ''), (2, 3, 4, ''), (2, 4, 3, '')]
+   n=5 D=[0, 0, 0, 0, 0] d0=[2, 2, 2, 1, 1] b1=1 gmax=5 alpha=2.3429 max twist 4  (delta, g, twist): [(1, 1, 2), (2, 2, 4)]  edges=[(0, 1, 3, ''), (0, 4, 4, ''), (1, 2, 3, ''), (2, 3, 4, ''), (3, 4, 3, '')]
+   n=5 D=[0, 0, 0, 0, 0] d0=[1, 1, 1, 1, 1] b1=2 gmax=22 alpha=2.4495 max twist 4  (delta, g, twist): [(1, 1, 1), (2, 2, 2), (3, 3, 3), (4, 4, 4)]  edges=[(0, 1, 3, ''), (0, 4, 3, ''), (1, 2, 3, ''), (1, 3, 3, ''), (2, 4, 3, ''), (3, 4, 3, '')]
+   n=5 D=[0, 0, 0, 0, 1] d0=[1, 1, 1, 1, 1] b1=1 gmax=5 alpha=2.2562 max twist 4  (delta, g, twist): [(2, 1, 2), (4, 2, 4)]  edges=[(0, 1, 3, ''), (0, 3, 3, ''), (1, 2, 3, ''), (2, 3, 3, ''), (3, 4, 4, '')]
+   n=6 D=[0, 0, 0, 0, 0, 0] d0=[1, 1, 1, 2, 2, 2] b1=1 gmax=4 alpha=2.2882 max twist 4  (delta, g, twist): [(1, 1, 2), (2, 2, 4)]  edges=[(0, 1, 3, ''), (0, 5, 4, ''), (1, 2, 3, ''), (2, 3, 4, ''), (3, 4, 3, ''), (4, 5, 3, '')]
+   n=6 D=[0, 0, 0, 0, 0, 0] d0=[1, 1, 1, 1, 1, 1] b1=1 gmax=7 alpha=2.1149 max twist 3  (delta, g, twist): [(1, 1, 1), (2, 2, 2), (3, 3, 3)]  edges=[(0, 1, 3, ''), (1, 2, 3, ''), (1, 5, 3, ''), (2, 3, 3, ''), (3, 4, 3, ''), (4, 5, 3, '')]
+   n=7 D=[0, 0, 0, 0, 0, 0, 0] d0=[1, 1, 1, 1, 1, 1, 1] b1=1 gmax=7 alpha=2.1010 max twist 3  (delta, g, twist): [(1, 1, 1), (2, 2, 2), (3, 3, 3)]  edges=[(0, 1, 3, ''), (1, 2, 3, ''), (1, 6, 3, ''), (2, 3, 3, ''), (3, 4, 3, ''), (4, 5, 3, ''), (5, 6, 3, '')]
+   n=8 D=[0, 0, 0, 0, 0, 0, 0, 0] d0=[1, 1, 1, 1, 1, 1, 1, 1] b1=1 gmax=7 alpha=2.0912 max twist 2  (delta, g, twist): [(1, 1, 1), (2, 2, 2)]  edges=[(0, 1, 3, ''), (1, 2, 3, ''), (1, 7, 3, ''), (2, 3, 3, ''), (3, 4, 3, ''), (4, 5, 3, ''), (5, 6, 3, ''), (6, 7, 3, '')]
+   n=9 D=[0, 0, 0, 0, 0, 0, 0, 0, 0] d0=[1, 1, 1, 1, 1, 1, 1, 1, 1] b1=1 gmax=7 alpha=2.0840 max twist 2  (delta, g, twist): [(1, 1, 1), (2, 2, 2)]  edges=[(0, 1, 3, ''), (1, 2, 3, ''), (1, 8, 3, ''), (2, 3, 3, ''), (3, 4, 3, ''), (4, 5, 3, ''), (5, 6, 3, ''), (6, 7, 3, ''), (7, 8, 3, '')]
