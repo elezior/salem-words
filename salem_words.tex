@@ -1,0 +1,703 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lam}{\lambda_L}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Op}{\mathrm{O}^+(\Lambda)}
+\newcommand{\thisrepo}{https://github.com/elezior/salem-words}
+\newcommand{\thisdoi}{doi:10.5281/zenodo.25390906}
+
+\title[The equation of a word and families of mirrors]{Salem's construction with exponent two:\\
+the equation of a word and families of mirrors}
+\author{Timothy Alec Salem}
+\address{Independent researcher}
+\date{19 December 2026}
+\subjclass[2020]{11R06, 11H56, 20F55}
+\keywords{Salem numbers, Pisot numbers, Salem's construction, Lehmer's problem, Lorentzian lattices, Coxeter groups}
+\dedicatory{To the memory of my great-grandfather Rapha\"el Salem (1898--1963)}
+
+\begin{document}
+
+\begin{abstract}
+A pair $(P,2)$ of Salem's construction has an even Lorentzian lattice with an isometry $U$ whose spectral
+radius is the number $\tau$ produced by the pair. Along its axis, $U$ is a word
+$s_{\rho_1}\cdots s_{\rho_k}\sigma$ in reflections in walls of a chamber and an isometry $\sigma$ of the
+chamber. We prove: (1)~an equation for the eigenvalues of such a word, the determinant of a $k\times k$ matrix
+of power series in the numbers $\ip{\rho_i}{\sigma^n\rho_j}$; (2)~when $\sigma$ is not hyperbolic and the
+orbits of the letters under $\sigma$ are finite, the negative square of the lattice is carried by a smallest
+set of orbits which is one orbit, or two orbits, or three to ten orbits whose folded Gram matrix is that of a
+hyperbolic Coxeter diagram with labels $3,4,6,\infty$; (3)~if a letter has an infinite orbit, or if one orbit
+is enough, then $\tau>203/200$, hence $\tau$ is at least Lehmer's number; (4)~bounds for the order of $\sigma$
+on such a set of orbits (its twist). Consequently, if a pair $(P,2)$ whose mass at $1$ is at least $\frac12$
+produces a Salem number below Lehmer's number, then for every such word the smallest sets are two orbits with
+twist at least $65$, or three to ten orbits as above with twist at least $33$ whose links contain a cycle.
+With the reduction of an earlier note, the question whether the exponent $2$ can go below Lehmer's number is
+reduced to these two kinds of finite configurations of roots. It is not answered here. We give the explicit
+equation for two orbits and report a search in which no configuration of two orbits gives a number below
+Lehmer's number, which is attained.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A \emph{Salem number} is a real algebraic integer $\tau>1$ whose other conjugates lie in the closed unit disc,
+at least one of them on the unit circle; $\lam=1.17628\ldots$ is the smallest one known \cite{Lehmer}. For the
+minimal polynomial $P$ of a Pisot number, $\eps=\operatorname{sgn}P(0)$ and $m\ge1$, Salem's construction
+\cite{Salem45} takes the root $\tau>1$ of $z^mP+\eps P^*$ when there is one; the pair $(P,m)$ then
+\emph{produces} $\tau$. An exponent $m\ge3$ never produces a Salem number below $\lam$, and the exponent $2$
+produces none in $[203/200,\lam)$ \cite{SalemExp3}. Whether the exponent $2$ can produce a Salem number below
+$203/200$ is open. By \cite{SalemTwoExp} it is enough to consider the pairs $(P,2)$ whose mass at $1$ is at
+least $\frac12$ (the mass is the number $c\ge0$ of \cite{SalemLattices,SalemTwoExp}); for these pairs the
+question is settled when no coefficient is positive \cite{SalemUnsigned} and when a certain twist is at most
+$32$ \cite{SalemTwist}.
+
+\subsection*{Words} We use the setting of \cite{SalemTwist}. Let $\Lambda$ be an even lattice of signature
+$(r-1,1)$, $\HH$ a sheet of $\{y\in\Lambda\otimes\R:\ip yy=-1\}$, and $\Op$ the group of the isometries of
+$\Lambda$ which preserve $\HH$. A \emph{root} is a vector $\rho\in\Lambda$ of norm $2$; its \emph{mirror} is
+its orthogonal in $\HH$, and $s_\rho(v)=v-\ip v\rho\rho$. The reflections in the roots generate a group $W$;
+the \emph{chambers} are the components of the complement of the mirrors in $\HH$, and
+$\Op=W\rtimes\operatorname{Stab}(C)$ for a chamber $C$. Two distinct roots of walls of $C$, both negative on
+$C$, have a product $\le0$. An element $g$ of $\Op$ is \emph{hyperbolic} if its spectral radius $\lambda(g)$ is
+larger than $1$; otherwise all its eigenvalues have modulus $1$. For a hyperbolic $g$ and a chamber $C$ whose
+closure meets the axis of $g$, \cite[Theorem~1]{SalemTwist} gives roots $\rho_1,\dots,\rho_k$ of walls of $C$,
+negative on $C$, and $\sigma\in\operatorname{Stab}(C)$ with
+\begin{equation}\label{eq:word}
+g=s_{\rho_1}s_{\rho_2}\cdots s_{\rho_k}\,\sigma ,
+\end{equation}
+such that every \emph{sub-word} of
+$g^n=\prod_{i=0}^{n-1}(s_{\sigma^i\rho_1}\cdots s_{\sigma^i\rho_k})\,\sigma^n$ (some reflections deleted, the
+others and $\sigma^n$ kept in their order) has spectral radius at most $\lambda(g)^n$. We call
+$(C;\rho_1,\dots,\rho_k;\sigma)$ a \emph{word of $g$ along its axis}, the $\rho_j$ its \emph{letters}, and put
+$\Gamma=\{\sigma^i\rho_j:\ i\in\Z,\ 1\le j\le k\}$. The elements of $\Gamma$ are roots of walls of $C$, negative
+on $C$; we make $\Gamma$ a graph by joining two roots when their product is not $0$. An \emph{orbit} is the
+orbit of a letter under the powers of $\sigma$. For a finite orbit $O$ and $\rho\in O$ we put
+\[
+D_1(O)=-\sum_{\gamma\in O,\ \gamma\ne\rho}\ip\rho\gamma\ \ge0 ,
+\]
+which does not depend on $\rho$.
+
+For a pair $(P,2)$ which produces $\tau$, \cite[Theorem~7]{SalemLattices} gives such a lattice, generated by
+the images of a root $v_0$ under an isometry $U\in\Op$ with $\lambda(U)=\tau$. If the mass of the pair at $1$
+is at least $\frac12$, the isometry $\sigma$ of a word of $U$ along its axis is not hyperbolic
+\cite[Remark~7]{SalemTwist}.
+
+\subsection*{Results}
+
+\begin{theorem}[the equation of a word]\label{thm:eq}
+Let $E$ be a finite dimensional real vector space with a symmetric bilinear form, $\sigma$ an isometry of $E$
+with spectral radius $r_\sigma$, and $\rho_1,\dots,\rho_k$ vectors of norm $2$. Let
+$g=s_{\rho_1}\cdots s_{\rho_k}\sigma$ and, for $|x|<1/r_\sigma$, let $T(x)$ be the $k\times k$ matrix
+\[
+T_{ij}(x)=\delta_{ij}+\sum_{n\ge\eps_{ij}}\ip{\rho_i}{\sigma^n\rho_j}\,x^n,\qquad
+\eps_{ij}=0\ \text{if}\ i<j,\quad \eps_{ij}=1\ \text{if}\ i\ge j .
+\]
+Then a complex number $\lambda$ with $|\lambda|>r_\sigma$ is an eigenvalue of $g$ if and only if
+$\det T(1/\lambda)=0$.
+\end{theorem}
+
+For $k=1$ this follows from the relation between the sequences $\ip\rho{\sigma^n\rho}$ and
+$\ip\rho{(s_\rho\sigma)^n\rho}$ of \cite[Section~5, Step~1]{SalemUnsigned}. For $\sigma=1$ one has
+$(1-x)\,T(x)=A+xA^{T}$, where $A$ is the upper triangular matrix with $A_{ii}=1$ and
+$A_{ij}=\ip{\rho_i}{\rho_j}$ for $i<j$; this is the classical description of the eigenvalues of a Coxeter
+element by the triangular parts of the Gram matrix (see \cite{Howlett}). For a word along the axis with
+$\sigma$ not hyperbolic, $r_\sigma=1$ and $1/\lambda(g)$ is the only zero of $\det T$ in the open unit disc.
+
+\begin{proposition}[families]\label{prop:fam}
+Let $(C;\rho_1,\dots,\rho_k;\sigma)$ be a word and $\Gamma'$ a finite subset of $\Gamma$ stable under $\sigma$,
+with orbits $O_1,\dots,O_m$. Put $E_{ij}=\sum_{a\in O_i,\,b\in O_j}\ip ab$.
+\begin{itemize}
+\item[(a)] The span of $\Gamma'$ contains a vector of negative norm if and only if the symmetric matrix
+$(E_{ij})$ is not positive semidefinite.
+\item[(b)] Suppose that the span of $\Gamma'$ contains a vector of negative norm and that this fails for every
+proper subset of $\Gamma'$ stable under $\sigma$. Then $\Gamma'$ is connected, and one of the following holds:
+\begin{itemize}
+\item[(K1)] $m=1$ and $D_1(O_1)\ge3$;
+\item[(K2)] $m=2$ and $D_1(O_1),D_1(O_2)\le2$;
+\item[(K3)] $3\le m\le10$ and $D_1(O_i)\le1$ for all $i$; the matrix with entries
+$E_{ij}/\sqrt{E_{ii}E_{jj}}$ is the matrix $(-\cos(\pi/m_{ij}))$ of a hyperbolic Coxeter diagram
+\cite[Section~6.8]{Humphreys} with labels $m_{ij}\in\{2,3,4,6,\infty\}$; and for $a\in O_i$, $j\ne i$, the
+number $B_{ij}=-\sum_{b\in O_j}\ip ab$ satisfies
+\[
+B_{ij}B_{ji}=\cos^2(\pi/m_{ij})\,(2-D_1(O_i))(2-D_1(O_j))\le4 .
+\]
+\end{itemize}
+\end{itemize}
+\end{proposition}
+
+We call a set $\Gamma'$ as in (b) a \emph{minimal part} of the word, and the order $d'$ of the permutation of
+a finite set $\Gamma'$ stable under $\sigma$ induced by $\sigma$ (the least common multiple of the sizes of its
+orbits) the \emph{twist} of $\Gamma'$. The \emph{graph of the links} of $\Gamma'$ has the vertices
+$O_1,\dots,O_m$ and, between $O_i$ and $O_j$ ($i\ne j$), one edge for each orbit of $\sigma$ in the set of the
+pairs $(a,b)\in O_i\times O_j$ with $\ip ab\ne0$; it may have multiple edges.
+
+\begin{theorem}[one orbit]\label{thm:orbit}
+Let $(C;\rho_1,\dots,\rho_k;\sigma)$ be a word of a hyperbolic $g\in\Op$ along its axis, with $\sigma$ not
+hyperbolic, and let $\rho$ be a letter and $O$ its orbit.
+\begin{itemize}
+\item[(a)] If $O$ is finite, then $s_\rho\sigma$ is hyperbolic if and only if $D_1(O)\ge3$, and in that case
+$\lambda(g)\ge\lambda(s_\rho\sigma)\ge\lam$.
+\item[(b)] If $O$ is infinite, then $s_\rho\sigma$ is hyperbolic and
+$\lambda(g)\ge\lambda(s_\rho\sigma)>203/200$.
+\end{itemize}
+\end{theorem}
+
+Part (a) is \cite[Theorem~4]{SalemTwist}, where $\sigma$ was supposed of finite order; here only the orbit is
+finite. Part (b) is new; its proof is the proof of \cite[Theorem~3]{SalemUnsigned}, the isotropic vector being
+now a fixed point of $\sigma$ at infinity.
+
+\begin{proposition}[parts]\label{prop:part}
+Let $(C;\rho_1,\dots,\rho_k;\sigma)$ be a word of a hyperbolic $g\in\Op$ along its axis, and $\Gamma'$ a
+finite subset of $\Gamma$, stable under $\sigma$, connected, whose span contains a vector of negative norm,
+with twist $d'$.
+\begin{itemize}
+\item[(i)] If two elements of $\Gamma'$ have a product $\le-3$, then $\lambda(g)^{d'}\ge(7+3\sqrt5)/2$.
+\item[(ii)] Otherwise $\lambda(g)^{d'}\ge\beta(\Gamma')$, where $\beta\ge1$ is defined by
+$\beta^{1/2}+\beta^{-1/2}=\alpha$ and $\alpha=\alpha(\Gamma')>2$ is the largest eigenvalue of the matrix
+$(-\ip\gamma{\gamma'})_{\gamma\ne\gamma'}$ indexed by $\Gamma'$.
+\end{itemize}
+In both cases $\lambda(g)^{d'}\ge\lam$; $\lambda(g)^{d'}\ge\theta_0=1.3247\ldots$ if $d'\ge2$; and
+$\lambda(g)^{d'}\ge(1+\sqrt5)/2$ if $d'\ge3$.
+\end{proposition}
+
+For the hyperbolic component of $\Gamma$ this is \cite[Theorem~2]{SalemTwist}; for a part, the last three
+bounds are \cite[Proposition~19]{SalemTwoExp}, and the same proof gives (i) and (ii), which we need here.
+
+\begin{proposition}[trees]\label{prop:tree}
+Let $\Gamma'$ be a minimal part of kind \emph{(K3)}, with orbits of sizes $d_1,\dots,d_m$, and suppose that
+the graph of its links is a tree. Put $e_i=d_i$ if $D_1(O_i)=0$ and $e_i=d_i/2$ if $D_1(O_i)=1$. Then the
+integers $e_1,\dots,e_m$ have no common divisor larger than $1$, and the twist of $\Gamma'$ is at most $32$; it is at most $12$ if $m\ge4$.
+\end{proposition}
+
+\begin{theorem}[pairs]\label{thm:pairs}
+Let $(P,2)$ produce $\tau$, with mass at least $\frac12$ at $1$, and let $(C;\rho_1,\dots,\rho_k;\sigma)$ be a
+word of $U$ along its axis. Then $\sigma$ is not hyperbolic, and:
+\begin{itemize}
+\item[(a)] if a letter has an infinite orbit, or a finite orbit $O$ with $D_1(O)\ge3$, then $\tau\ge\lam$;
+\item[(b)] otherwise $\Gamma$ is finite, it contains a minimal part, and every minimal part is of kind
+\emph{(K2)} or \emph{(K3)}. If moreover $\tau<203/200$, then every minimal part $\Gamma'$, of twist $d'$,
+satisfies:
+\begin{itemize}
+\item[] if it is of kind \emph{(K2)}, then $d'\ge65$;
+\item[] if it is of kind \emph{(K3)}, then $d'\ge33$,
+$\alpha(\Gamma')<(203/200)^{d'/2}+(203/200)^{-d'/2}$, and the graph of its links is not a tree.
+\end{itemize}
+\end{itemize}
+\end{theorem}
+
+\begin{corollary}\label{cor:reduce}
+Suppose that Salem's construction with an exponent at least $2$ produces a Salem number smaller than $\lam$.
+Then there is a pair $(P,2)$ of mass at least $\frac12$ producing a number $\tau<203/200$, and for every word
+of $U$ along its axis all the orbits are finite with $D_1\le2$, there is a minimal part, and every minimal
+part is as in Theorem~\ref{thm:pairs}(b): two orbits with twist at least $65$, or of kind \emph{(K3)} with
+twist at least $33$ and a graph of links which is not a tree.
+\end{corollary}
+
+So the open question is reduced to two statements about finite configurations of roots with pairwise
+non-positive products and a cyclic symmetry: the configurations (K2) with twist at least $65$, and the
+configurations (K3) with twist at least $33$ whose graph of links is not a tree, do not occur in a word with
+$\lambda<203/200$. Neither is proved here. For (K2), Section~\ref{sec:two} gives the explicit equation and the
+positivity conditions, and Section~\ref{sec:data} reports a search in which no configuration gives a number
+below $\lam$. For (K3) the diagrams form a finite list and the sizes of the orbits are tied to the labels
+(Remark~\ref{rem:K3}); in the known pairs the twists of the parts of kind (K3) are at most $12$.
+
+\subsection*{The known pairs} For the $576$ pairs with $203/200\le\tau\le13/10$ of \cite{SalemExp3}, the word
+of \cite{SalemTwist} has only finite orbits for $528$ pairs and one letter with an infinite orbit for each of
+the other $48$. Among the $528$, the minimal part is one orbit for $273$ pairs, two orbits for $80$ and three
+to ten orbits for $175$; it is unique except for one pair, which has two. The number of orbits of a minimal
+part never exceeds $10$, and $10$ occurs $70$ times. Details are in Section~\ref{sec:data}.
+
+I searched arXiv, Zenodo and GitHub (19 December 2026) and did not find Theorem~\ref{thm:eq},
+Proposition~\ref{prop:fam}, Theorem~\ref{thm:orbit}(b), Proposition~\ref{prop:tree} or
+Theorem~\ref{thm:pairs}. This is a preprint and has not been refereed.
+
+\section{The equation of a word}\label{sec:eq}
+
+\begin{proof}[Proof of Theorem \ref{thm:eq}]
+We work in $E\otimes\C$ with the bilinear extension of the form. The series converge for $|x|<1/r_\sigma$
+because $|\ip{\rho_i}{\sigma^n\rho_j}|\le c_\eta\,(r_\sigma+\eta)^n$ for every $\eta>0$. Let
+$|\lambda|>r_\sigma$ and $x=1/\lambda$. Then $\lambda-\sigma$ is invertible and
+$(\lambda-\sigma)^{-1}=\sum_{n\ge0}\lambda^{-n-1}\sigma^n$.
+
+Let $g\xi=\lambda\xi$ with $\xi\ne0$. Put $\eta_k=\sigma\xi$ and $\eta_{j-1}=s_{\rho_j}\eta_j$ for
+$j=k,\dots,1$, so that $\eta_0=g\xi=\lambda\xi$. With $t_j=\ip{\eta_j}{\rho_j}$ we have
+$\eta_{j-1}=\eta_j-t_j\rho_j$, hence
+\begin{equation}\label{eq:eta}
+\eta_j=\sigma\xi-\sum_{i>j}t_i\rho_i\quad(0\le j\le k),\qquad \lambda\xi=\sigma\xi-\sum_{i=1}^kt_i\rho_i .
+\end{equation}
+So $\xi=-\sum_it_i(\lambda-\sigma)^{-1}\rho_i$; in particular $t=(t_i)\ne0$. Then
+$\sigma\xi=-\sum_it_i\sum_{n\ge1}x^n\sigma^n\rho_i$, and \eqref{eq:eta} gives
+\[
+t_j=\ip{\eta_j}{\rho_j}=-\sum_it_i\sum_{n\ge1}x^n\ip{\sigma^n\rho_i}{\rho_j}-\sum_{i>j}t_i\ip{\rho_i}{\rho_j},
+\]
+that is $\sum_iT_{ji}(x)\,t_i=0$. Hence $\det T(x)=0$.
+
+Conversely let $T(x)t=0$ with $t\ne0$. Put $\xi=-\sum_it_i(\lambda-\sigma)^{-1}\rho_i$ and
+$\eta_j=\sigma\xi-\sum_{i>j}t_i\rho_i$ for $0\le j\le k$. The computation above, read backwards, says
+$\ip{\eta_j}{\rho_j}=t_j$; so $s_{\rho_j}\eta_j=\eta_{j-1}$, and, as $\eta_k=\sigma\xi$,
+$g\xi=\eta_0=\sigma\xi-\sum_it_i\rho_i=\sigma\xi+(\lambda-\sigma)\xi=\lambda\xi$. If $\xi$ were $0$ we would
+have $\eta_k=0$, then $t_k=\ip{\eta_k}{\rho_k}=0$, $\eta_{k-1}=\eta_k-t_k\rho_k=0$, and so on: $t=0$. So
+$\lambda$ is an eigenvalue of $g$.
+\end{proof}
+
+\section{Families}\label{sec:fam}
+
+\begin{proof}[Proof of Proposition \ref{prop:fam}]
+(a) Let $G$ be the Gram matrix of the family $\Gamma'$. The span of $\Gamma'$ contains a vector of negative
+norm if and only if $G$ has a negative eigenvalue. Now $G=2-A$, where $A$ is symmetric with zero diagonal and
+entries $-\ip\gamma{\gamma'}\ge0$. So the condition is that the largest eigenvalue $\alpha$ of $A$ exceeds
+$2$. By the Perron--Frobenius theorem $A$ has an eigenvector $v\ge0$, $v\ne0$, for $\alpha$. The permutation
+$\pi$ of $\Gamma'$ induced by $\sigma$ commutes with $A$, so the sum $\bar v$ of the vectors $\pi^nv$ over
+the powers of $\pi$ is again an eigenvector for $\alpha$, non-negative, not zero, and constant on the orbits:
+$\bar v=\sum_ic_i\mathbf 1_{O_i}$. Then $\sum_{i,j}c_ic_jE_{ij}=\bar v^{T}G\bar v=(2-\alpha)|\bar v|^2<0$.
+Conversely, if $\sum c_ic_jE_{ij}<0$ then $\sum_ic_i\sum_{a\in O_i}a$ has negative norm.
+
+(b) Two distinct connected components of $\Gamma'$ are orthogonal, and in signature $(r-1,1)$ two orthogonal
+subspaces cannot both contain a vector of negative norm, while a sum of pairwise orthogonal positive
+semidefinite subspaces is positive semidefinite; so exactly one component has a span with a vector of negative
+norm. As $\sigma$ permutes the components, this component is stable under $\sigma$; by minimality it is
+$\Gamma'$. By (a) and the minimality, $(E_{ij})$ is not positive semidefinite and all its proper principal
+submatrices are. Note that $E_{ii}=d_i(2-D_1(O_i))$ and $E_{ij}=-d_iB_{ij}=-d_jB_{ji}$, where $d_i=|O_i|$. If
+$m=1$, then $E_{11}<0$, that is $D_1(O_1)\ge3$: this is (K1). Let $m\ge2$; then $E_{ii}\ge0$ for all $i$, that is $D_1(O_i)\le2$; for
+$m=2$ this is (K2). Let $m\ge3$; then the principal minors of order $2$ are $\ge0$. If some $E_{ii}$ were $0$
+we would get $E_{ij}=0$ for all $j\ne i$, and the matrix obtained by removing the index $i$ would not be
+positive semidefinite. So $E_{ii}>0$, that is $D_1(O_i)\le1$, and
+\[
+\frac{E_{ij}^2}{E_{ii}E_{jj}}=\frac{B_{ij}B_{ji}}{(2-D_1(O_i))(2-D_1(O_j))}\le1 .
+\]
+The numerator is an integer and the denominator is $4$, $2$ or $1$; so the quotient is $0$, $\frac14$,
+$\frac12$, $\frac34$ or $1$, that is $\cos^2(\pi/m_{ij})$ with $m_{ij}=2,3,4,6,\infty$. Let
+$M=(-\cos(\pi/m_{ij}))$, with $1$ on the diagonal; it is the matrix of the form attached to the Coxeter
+diagram with these labels \cite[Section~5.3]{Humphreys}, and $M=\Delta E\Delta$ with
+$\Delta=\operatorname{diag}(E_{ii}^{-1/2})$. So $M$ is not positive semidefinite, its proper principal
+submatrices are, and it is indecomposable because $\Gamma'$ is connected. Its smallest eigenvalue $-\mu<0$ has
+an eigenvector $u$ with positive entries (Perron--Frobenius for the non-negative matrix $1-M$). The matrix $M$
+is non-degenerate: if $Mv=0$ with $v\ne0$, then $v$ is orthogonal to $u$, and for an index $i$ with
+$v_i\ne0$ the vector $w=v_iu-u_iv$ vanishes at $i$ and has $w^{T}Mw=-\mu v_i^2|u|^2<0$, against the positivity
+of the submatrix without $i$. So the diagram is hyperbolic by the criterion of
+\cite[Section~6.8]{Humphreys} (the form is non-degenerate and not positive, and every proper subdiagram is of
+positive type), and $m\le10$ by the classification \cite[Section~6.9]{Humphreys}.
+\end{proof}
+
+\begin{lemma}[characters]\label{lem:char}
+Let $\Gamma'$ be a finite subset of $\Gamma$ stable under $\sigma$, with orbits $O_1,\dots,O_m$ of sizes $d_i$,
+$a_i\in O_i$, and suppose that its span contains a vector of negative norm. Let $\zeta\ne1$ be a root of
+unity, $I_\zeta$ the set of the indices $i$ with $\zeta^{d_i}=1$, and
+$x_i=\sum_{n\bmod d_i}\zeta^{-n}\sigma^na_i$ for $i\in I_\zeta$. Then the Hermitian matrix
+$E^\zeta=(\ip{\overline{x_i}}{x_j})_{i,j\in I_\zeta}$ is positive semidefinite.
+\end{lemma}
+\begin{proof}
+Let $G$ be the Gram matrix of $\Gamma'$. It has at most one negative eigenvalue, counted with multiplicity,
+because the form has signature $(r-1,1)$. The matrix $\Pi$ of the permutation induced by $\sigma$ commutes
+with $G$. The vectors $y_i=\sum_n\zeta^{-n}e_{\sigma^na_i}$, $i\in I_\zeta$, form a basis of the eigenspace of
+$\Pi$ for the eigenvalue $\zeta$, and $y_i^*Gy_j=E^\zeta_{ij}$. The eigenspaces of $\Pi$ are pairwise
+orthogonal for the standard Hermitian product and stable under $G$. By Proposition~\ref{prop:fam}(a) the
+eigenspace for the eigenvalue $1$, on which the form $y^*Gy$ has the matrix $(E_{ij})$, contains a vector $y$
+with $y^*Gy<0$. If $E^\zeta$ were not positive semidefinite there would be $y'$ in the eigenspace for $\zeta$
+with $y'^*Gy'<0$; as $y^*Gy'=0$, the Hermitian form $G$ would be negative definite on the plane spanned by
+$y$ and $y'$, and $G$ would have two negative eigenvalues.
+\end{proof}
+
+\begin{remark}[the links of a part of kind (K3)]\label{rem:K3}
+Let $O_i,O_j$ be two orbits of a minimal part of kind (K3) with $E_{ij}\ne0$. Let
+$e_{ij}=\gcd(d_i,d_j)$, $p=d_i/e_{ij}$, $q=d_j/e_{ij}$, and $v(t)=-\ip{a_i}{\sigma^ta_j}\ge0$, which depends
+only on $t$ modulo $e_{ij}$. With $S=\sum_{t\bmod e_{ij}}v(t)$ we have $B_{ij}=qS$ and $B_{ji}=pS$, so
+$pq\,S^2=\cos^2(\pi/m_{ij})(2-D_1(O_i))(2-D_1(O_j))$. Hence:
+\begin{itemize}
+\item a label $3$ joins two orbits with $D_1=0$ of the same size;
+\item a label $4$ joins two orbits with $D_1=0$ whose sizes are in the ratio $2$, or an orbit with $D_1=1$ and
+an orbit with $D_1=0$ of the same size;
+\item a label $6$ joins two orbits with $D_1=0$ whose sizes are in the ratio $3$;
+\item a label $\infty$ joins two orbits with $D_1=0$ whose sizes are in the ratio $4$, or of the same size
+with $S=2$; or an orbit with $D_1=1$ and an orbit with $D_1=0$ whose sizes are in the ratio $2$; or two orbits
+with $D_1=1$ of the same size.
+\end{itemize}
+In all cases $S=1$, that is, $v$ is $1$ at one point and $0$ elsewhere, except the case $S=2$ of the label
+$\infty$, where either $v$ is $2$ at one point (a product $-2$) or $v$ is $1$ at two points (each root has two
+neighbours in the other orbit). The pairs $(\sigma^na_i,\sigma^{n'}a_j)$ with a given value of $n'-n$ modulo
+$e_{ij}$ form one orbit of $\sigma$; so $O_i$ and $O_j$ are joined by one edge of the graph of the links, except
+when $v$ is $1$ at two points, where they are joined by two edges. Products $\le-3$ do not occur. A label $\infty$ occurs only for $m=3$:
+if $m_{ij}=\infty$ and $k$ is a third index, the diagram without $k$ is of positive type, and its component
+containing $i$ and $j$ is the diagram $\widetilde A_1$, since every proper subdiagram of a connected diagram of
+positive type is of finite type \cite[Chapter~2]{Humphreys}; so, when $m\ge4$, no third index is joined to $i$ or to $j$, and the diagram
+is not connected.
+\end{remark}
+
+\begin{proof}[Proof of Proposition \ref{prop:tree}]
+Let $g$ be the greatest common divisor of the $e_i$ and let $\zeta^g=1$. Then $\zeta^{d_i}=1$ for all $i$, and
+$\zeta^{d_i/2}=1$ when $D_1(O_i)=1$; in that case the only root of $O_i$ not orthogonal to $a_i$ is
+$\sigma^{d_i/2}a_i$. So, with the notation of Lemma~\ref{lem:char}, $I_\zeta$ is the set of all indices and
+$E^\zeta_{ii}=d_i(2-D_1(O_i))=E_{ii}$. For $i\ne j$,
+\[
+E^\zeta_{ij}=\sum_{n,n'}\zeta^{\,n-n'}\ip{\sigma^na_i}{\sigma^{n'}a_j}
+=-\frac{d_id_j}{e_{ij}}\sum_{t\bmod e_{ij}}v(t)\,\zeta^{-t} .
+\]
+By hypothesis and by Remark~\ref{rem:K3}, when $E_{ij}\ne0$ the function $v$ is supported at one
+point $t_{ij}$, so $E^\zeta_{ij}=\zeta^{-t_{ij}}E_{ij}$. As the graph of the links is a tree, there are numbers
+$c_i$ of modulus $1$ with $\overline{c_i}c_j=\zeta^{t_{ij}}$ for all the edges; then
+$(\overline{c_i}E^\zeta_{ij}c_j)=(E_{ij})$, which is not positive semidefinite. By Lemma~\ref{lem:char},
+$\zeta=1$. So $g=1$.
+
+By Remark~\ref{rem:K3}, the quotient of $e_i$ and $e_j$ for two joined orbits is $1$ for a label $3$; $2$ or
+$\frac12$ for a label $4$; $3$ or $\frac13$ for a label $6$; and $1$, $4$ or $\frac14$ for a label $\infty$. If
+$m=3$ the tree is a path, the $e_i$ have no common divisor, so their least common multiple is at most $16$,
+and $d'\le32$. If $m\ge4$ there is no label $\infty$, and an orbit with $D_1=1$ has the size of an orbit with
+$D_1=0$ joined to it; so $d'$ is the least common multiple of the $e_i$, which divides $2^{n_4}3^{n_6}$,
+where $n_4$ and $n_6$ are the numbers of the labels $4$ and $6$. Remove a leaf of the tree: what remains is a
+connected diagram of positive type with at least three vertices and labels $3,4,6$. By the list of these
+diagrams \cite[Chapter~2]{Humphreys} it has at most two labels $4$ and no label $6$, or one label
+$6$ and no label $4$. So $(n_4,n_6)$ is at most $(3,0)$, $(2,1)$ or $(0,2)$, and $d'\le12$.
+\end{proof}
+
+\section{One orbit}\label{sec:orbit}
+
+\begin{proof}[Proof of Theorem \ref{thm:orbit}(a)]
+Let $q=|O|$, $h=s_\rho\sigma$ and $u(n)=-\ip\rho{\sigma^n\rho}\ge0$ for $n\not\equiv0$ modulo $q$, so that
+$u(q-n)=u(n)$ and $\sum_{0<n<q}u(n)=D_1(O)$. In Theorem~\ref{thm:eq} with $k=1$ we have $r_\sigma=1$ and
+\[
+T(x)=1+\sum_{n\ge1}\ip\rho{\sigma^n\rho}x^n=\frac{\Psi_\rho(x)}{1-x^q},\qquad
+\Psi_\rho(x)=1+x^q-\sum_{0<n<q}u(n)x^n .
+\]
+So the eigenvalues of $h$ of modulus larger than $1$ are the inverses of the zeros of $\Psi_\rho$ in the open
+unit disc. If $D_1(O)\le2$, then $\Psi_\rho$ is $1+x^q$, or $1-x^{q/2}+x^q$, or $(1-x^s)(1-x^{q-s})$, or
+$(1-x^{q/2})^2$; its zeros have modulus $1$ and $h$ is not hyperbolic. If $D_1(O)\ge3$, then $\Psi_\rho(0)=1$
+and $\Psi_\rho(1)=2-D_1(O)<0$, so $\Psi_\rho$ has a zero $x_0$ in $(0,1)$; $h$ is hyperbolic and
+$\lambda(h)=1/x_0$ is a root of $\Psi_\rho$, which is reciprocal. The Gram matrix of the roots of $O$ is a
+circulant matrix with the eigenvalues $\Psi_\rho(\omega)$, $\omega^q=1$; it has at most one negative
+eigenvalue, and $\Psi_\rho(1)$ is one. So $\Psi_\rho(\omega)\ge0$ for $\omega\ne1$: the polynomial
+$\Psi_\rho$ has the positivity property of \cite{SalemUnsigned} and no positive coefficient of index $0<n<q$,
+and $\lambda(h)\ge\lam$ by \cite[Theorem~1]{SalemUnsigned}. Finally $\lambda(g)\ge\lambda(h)$ because $h$ is a
+sub-word of $g$.
+\end{proof}
+
+\begin{lemma}\label{lem:parab}
+Let $\sigma\in\operatorname{Stab}(C)$ be not hyperbolic and of infinite order. Then there is a primitive
+isotropic vector $f_0\in\Lambda$ with $\sigma f_0=f_0$ and $\ip{f_0}{\gamma}\le0$ for every root $\gamma$ of a
+wall of $C$ which is negative on $C$.
+\end{lemma}
+\begin{proof}
+The characteristic polynomial of $\sigma$ is monic with integer coefficients and all its roots have modulus
+$1$; by Kronecker's theorem they are roots of unity. So $u=\sigma^N$ is unipotent for some $N\ge1$, and
+$u\ne1$. Let $\nu=u-1$ and $n\ge1$ maximal with $\nu^n\ne0$. For an isometry,
+$\ip{\nu a}b=-\ip a{u^{-1}\nu b}$; hence $\ip{\nu^na}{\nu^nb}=(-1)^n\ip a{u^{-n}\nu^{2n}b}=0$. So the image of
+$\nu^n$ is totally isotropic; it is a line, spanned by a primitive $f_0\in\Lambda$, and $uf_0=f_0$.
+
+A unipotent isometry of a positive definite space is the identity. So $u$ fixes no vector of negative norm
+(it would be the identity on its orthogonal), and every isotropic vector fixed by $u$ is proportional to
+$f_0$ (two independent ones would span a plane of signature $(1,1)$ with a positive definite orthogonal).
+Let $y\in C$ and let $p\ge1$ be the largest index with $\nu^py\ne0$. Then
+$u^jy=\sum_{i\le p}\binom ji\nu^iy$, so $u^jy/\binom jp$ tends to $z=\nu^py$ as $j\to\infty$; $uz=z$, and
+$\ip zz=\lim-\binom jp^{-2}=0$. So $z$ is a multiple of $f_0$, and we choose the sign of $f_0$ so that
+$z=\kappa f_0$ with $\kappa>0$. As $u^jy\in C$ we have $\ip{u^jy}\gamma<0$ for all $j$, so
+$\ip{f_0}\gamma\le0$. Finally $\sigma$ commutes with $u$, so it preserves the line of $f_0$ and the lattice,
+and $\sigma f_0=\pm f_0$; the sign is $+$ because $\sigma$ preserves $\HH$ and $f_0$ is a limit of positive
+multiples of points of $\HH$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:orbit}(b)]
+Since $O$ is infinite, $\sigma$ has infinite order. Let $f_0$ be as in Lemma~\ref{lem:parab}, and
+$\alpha_n=\sigma^n\rho$ for $n\in\Z$; these are pairwise distinct roots of walls of $C$, negative on $C$. Put
+$\psi(n)=\ip{\alpha_0}{\alpha_n}=\psi(-n)$ and $w(n)=-\psi(n)\ge0$ for $n\ne0$. Let
+$h_0=-\ip{f_0}\rho\ge0$; then $\ip{f_0}{\alpha_n}=-h_0$ for all $n$.
+
+\emph{We have $h_0>0$.} Otherwise all the $\alpha_n$ lie in $f_0^\perp$. The form is positive semidefinite on
+$f_0^\perp$ with radical $\R f_0$, so $(f_0^\perp\cap\Lambda)/\Z f_0$ is a positive definite lattice and has
+finitely many vectors of norm $2$. So $\alpha_n=\alpha_m+cf_0$ for some $n\ne m$ and $c\ne0$, and
+$\ip{\alpha_n}{\alpha_m}=2$, which is impossible for two distinct roots of walls of $C$.
+
+Put $f=f_0/h_0$. Then $\ip f{\alpha_n}=-1$ for all $n$, $\ip ff=0$, and the form is positive semidefinite on
+$f^\perp$. This is the situation of \cite[Section~6]{SalemUnsigned}, and we follow that proof.
+
+\emph{(1) Positivity.} For $s:\Z\to\R$ with finite support and $\sum s(n)=0$, the vector
+$\sum s(n)\alpha_n$ is orthogonal to $f$, so
+$2\sum s(n)^2-\sum_{a\ne b}s(a)s(b)w(a-b)\ge0$. Hence Lemmas 7, 8 (for the windows $[x-N+1,x]$, $x\ge N$, and
+without its last inequality) and 9 of \cite{SalemUnsigned} hold for $w$, with the same proofs.
+
+\emph{(2) The sequence $w$ is unbounded.} Otherwise the vectors $\alpha_n-\alpha_0$, which lie in
+$f^\perp\cap\Lambda$ and have norm $4+2w(n)$, take finitely many values modulo $\Q f$; and if
+$\alpha_n-\alpha_m=cf_0$ then $2=\ip{\alpha_n}{\alpha_n}=2-2ch_0$, so $c=0$. This contradicts the fact that the
+$\alpha_n$ are distinct.
+
+\emph{(3) Budget.} The eigenvalues of $\sigma$ are roots of unity, so $\psi(n)$ grows at most polynomially and
+$1+\sum_{n\ge1}\psi(n)x^n=1-\sum_{n\ge1}w(n)x^n$ converges for $|x|<1$. It is decreasing on $[0,1)$, equal to
+$1$ at $0$, and negative near $1$ by (2). So it has a zero $x_0\in(0,1)$. By Theorem~\ref{thm:eq} with $k=1$,
+$1/x_0>1$ is an eigenvalue of $s_\rho\sigma$: this isometry is hyperbolic, $\mu:=\lambda(s_\rho\sigma)=1/x_0$,
+and $\sum_{n\ge1}w(n)\mu^{-n}=1$.
+
+\emph{(4)} Suppose $\mu\le\tau_0=203/200$. Then $\sum_{n\ge1}w(n)\tau_0^{-n}\le1$, and step (4) of
+\cite[Section~6]{SalemUnsigned} applies word for word. Let $a_1$ be the smallest $n\ge1$ with $w(n)>0$. If
+$a_1>33$, then $w(n)^2\le5$ for all $n$. If $a_1\le33$, then $w(a_1)=1$, the next element of the support of
+$w$ is at least $64$, and $w(n)^2\le7$ for all $n$. Both contradict (2). So $\mu>203/200$. Finally
+$\lambda(g)\ge\mu$ because $s_\rho\sigma$ is a sub-word of $g$.
+\end{proof}
+
+\section{Parts, and the proof of Theorem \ref{thm:pairs}}\label{sec:part}
+
+\begin{proof}[Proof of Proposition \ref{prop:part}]
+This is the proof of \cite[Theorem~2]{SalemTwist} with $\Gamma'$ in the place of the hyperbolic component. Let
+$E'$ be the span of $\Gamma'$. Every element of $\Gamma'$ is $\sigma^i\rho_j$ with $\rho_j\in\Gamma'$ a letter
+and $0\le i<d'$, so it occurs in the word of $g^{d'}$, and $\sigma^{d'}$ is the identity on $E'$.
+
+(i) Keep in the word of $g^{d'}$ one occurrence of each of the two roots $\gamma,\gamma'$ with
+$t=\ip\gamma{\gamma'}\le-3$, and delete the other reflections. The sub-word acts on the plane of $\gamma$ and
+$\gamma'$ as $s_\gamma s_{\gamma'}$ or its inverse, of determinant $1$ and trace $t^2-2\ge7$; so
+$\lambda(g)^{d'}\ge(7+3\sqrt5)/2$.
+
+(ii) Keep one occurrence of each element of $\Gamma'$: the sub-word is $c\,\sigma^{d'}$, where $c$ is the
+product of the $s_\gamma$, $\gamma\in\Gamma'$, in some order; it preserves $E'$ and acts on it as $c$, so
+$\lambda(c|_{E'})\le\lambda(g)^{d'}$. Let $(\widetilde W,S)$ be the Coxeter system on $S=\Gamma'$ in which
+$\gamma\gamma'$ has order $2$, $3$, $\infty$ when $\ip\gamma{\gamma'}=0,-1,-2$. The map
+$\R^S\to E'$, $e_\gamma\mapsto\gamma$, is onto, carries the form $B(e_\gamma,e_{\gamma'})=\ip\gamma{\gamma'}$ of
+the geometric representation to the form of $E'$, and commutes with the generators; its kernel lies in the
+radical of $B$, on which $\widetilde W$ acts trivially. So the Coxeter element of $\widetilde W$ with the same
+order of the factors has the eigenvalues of $c|_{E'}$ and the eigenvalue $1$. As $E'$ contains a vector of
+negative norm, $\alpha>2$ (proof of Proposition~\ref{prop:fam}(a)). By \cite[Theorem~1.3]{McMullen} every
+Coxeter element of $(\widetilde W,S)$ has spectral radius at least $\beta(\widetilde W,S)=\beta(\Gamma')$. So
+$\lambda(g)^{d'}\ge\beta(\Gamma')$. The last three bounds follow from \cite[Lemma~9]{SalemTwist}:
+$\beta\ge\lam$; $\beta\ge\theta_0$ if the weighted graph has an automorphism other than the identity; and
+$\beta\ge(1+\sqrt5)/2$ if it has one of order at least $3$. Here $\sigma$ induces an automorphism of order
+$d'$. In case (i) these three bounds hold as well, since $(7+3\sqrt5)/2>(1+\sqrt5)/2$.
+\end{proof}
+
+\begin{lemma}\label{lem:alpha2}
+Let $\Gamma'=O_1\cup O_2$ be a minimal part of kind \emph{(K2)}. Then $\alpha(\Gamma')\ge\sqrt5$, and
+$\beta(\Gamma')\ge(3+\sqrt5)/2$.
+\end{lemma}
+\begin{proof}
+Let $D^i=D_1(O_i)\le2$ and $X=B_{12}B_{21}$, a positive integer. In the matrix $A$ of $\Gamma'$ a row of $O_1$
+has the sum $D^1$ over $O_1$ and $B_{12}$ over $O_2$, and a row of $O_2$ the sums $B_{21}$ and $D^2$. So a
+positive eigenvector of the matrix with rows $(D^1,B_{12})$, $(B_{21},D^2)$ gives a positive eigenvector of
+$A$, constant on the orbits, and $\alpha$ is the largest eigenvalue of this matrix:
+$\alpha=\frac12(D^1+D^2)+\sqrt{\frac14(D^1-D^2)^2+X}$. The matrix $(E_{ij})$ is not positive semidefinite and
+$E_{11},E_{22}\ge0$, so $E_{12}^2>E_{11}E_{22}$, that is $X>(2-D^1)(2-D^2)$. For $(D^1,D^2)=(0,0)$,
+$(1,0)$, $(1,1)$, $(2,0)$, $(2,1)$, $(2,2)$ this gives $X\ge5,3,2,1,1,1$ and
+$\alpha\ge\sqrt5$, $(1+\sqrt{13})/2$, $1+\sqrt2$, $1+\sqrt2$, $(3+\sqrt5)/2$, $3$, all at least $\sqrt5$. If
+$\alpha\ge\sqrt5$ then $\beta^{1/2}\ge(1+\sqrt5)/2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:pairs}]
+The isometry $\sigma$ is not hyperbolic by \cite[Remark~7]{SalemTwist}. (a) By Theorem~\ref{thm:orbit},
+$\tau=\lambda(U)>203/200$ in both cases, and $\tau\ge\lam$ by \cite[Theorem~2]{SalemExp3}. (b) All the orbits
+are finite, so $\Gamma$ is finite, and its span contains a vector of negative norm by
+\cite[Lemma~8]{SalemTwist}; a subset of $\Gamma$ stable under $\sigma$ with this property and minimal for the
+inclusion is a minimal part. By Proposition~\ref{prop:fam}(b) a minimal part is connected and of kind (K1),
+(K2) or (K3), and (K1) is excluded since $D_1\le2$ for all the orbits.
+
+Let $\tau<203/200$ and let $\Gamma'$ be a minimal part with twist $d'$. By
+Proposition~\ref{prop:part}, $\tau\ge\lam$ if $d'=1$ and $\tau^2\ge\theta_0$ if $d'=2$, which are false, and
+$\tau^{d'}\ge(1+\sqrt5)/2>1.6104>(203/200)^{32}$ if $d'\ge3$; so $d'\ge33$. If $\Gamma'$ is of kind (K2) and
+two of its elements have a product $\le-3$, then $(203/200)^{d'}>(7+3\sqrt5)/2>6.85$ and $d'\ge130$; otherwise
+$(203/200)^{d'}>\beta(\Gamma')\ge(3+\sqrt5)/2$ by Lemma~\ref{lem:alpha2}, and
+$(203/200)^{64}<2.594<(3+\sqrt5)/2$; so $d'\ge65$. If $\Gamma'$ is of kind (K3), no product is $\le-3$
+(Remark~\ref{rem:K3}), so $\beta(\Gamma')\le\tau^{d'}<(203/200)^{d'}$, that is
+$\alpha(\Gamma')<(203/200)^{d'/2}+(203/200)^{-d'/2}$; and the last assertion is
+Proposition~\ref{prop:tree}, since $d'\ge33$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary \ref{cor:reduce}]
+By \cite{SalemExp3} the exponent is $2$, and by \cite[Corollary~6]{SalemTwoExp} there is a pair $(P,2)$ of
+mass at least $\frac12$ which produces a Salem number $\tau<\lam$; then $\tau<203/200$ by
+\cite[Theorem~2]{SalemExp3}. Apply Theorem~\ref{thm:pairs} to any word of $U$ along its axis.
+\end{proof}
+
+\section{Two orbits}\label{sec:two}
+
+Let $\sigma$ be an isometry of a real quadratic space whose eigenvalues have modulus $1$, and $a$, $b$ two
+vectors of norm $2$ with finite orbits under $\sigma$, of sizes $d_1$ and $d_2$; let $e=\gcd(d_1,d_2)$. Put
+$u_1(n)=-\ip a{\sigma^na}$ for $n\not\equiv0$ modulo $d_1$, $u_1(0)=0$, and define $u_2$ in the same way with
+$b$; put $v(n)=-\ip a{\sigma^nb}$, which depends only on $n$ modulo $e$. Let
+\[
+\Psi_i(x)=1+x^{d_i}-\sum_{0<n<d_i}u_i(n)x^n,\qquad V(x)=\sum_{0\le n<e}v(n)x^n .
+\]
+
+\begin{proposition}\label{prop:two}
+A number $\lambda$ with $|\lambda|>1$ is an eigenvalue of $s_as_b\sigma$ if and only if $x=1/\lambda$ satisfies
+\begin{equation}\label{eq:two}
+\Psi_1(x)\,\Psi_2(x)\,(1-x^e)^2=x^e\,V(x)\,V(1/x)\,(1-x^{d_1})(1-x^{d_2}) .
+\end{equation}
+\end{proposition}
+\begin{proof}
+In Theorem~\ref{thm:eq} with $\rho_1=a$, $\rho_2=b$ we find $T_{11}=\Psi_1(x)/(1-x^{d_1})$ and
+$T_{22}=\Psi_2(x)/(1-x^{d_2})$ as in Section~\ref{sec:orbit}, $T_{12}=-\sum_{n\ge0}v(n)x^n=-V(x)/(1-x^e)$ and
+$T_{21}=-\sum_{n\ge1}v(-n)x^n=-x^eV(1/x)/(1-x^e)$.
+\end{proof}
+
+With $x=e^{-l}$ and $N_i(l)=x^{-d_i/2}\Psi_i(x)$, equation \eqref{eq:two} reads
+\begin{gather*}
+N_1(l)\,N_2(l)\,\sinh^2(el/2)=\mathcal V(l)\,\sinh(d_1l/2)\,\sinh(d_2l/2),\\
+\mathcal V(l)=\sum_{0\le m,n<e}v(m)v(n)\cosh((m-n)l).
+\end{gather*}
+For roots of walls of a chamber the numbers $u_i(n)$ and $v(n)$ are non-negative integers. For an orbit with
+$D_1\le2$ the function $N_i$ is $2\cosh(d_il/2)$ if $D_1=0$; $2\cosh(d_il/2)-1$ if $D_1=1$; and, if $D_1=2$,
+either $4\sinh(sl/2)\sinh((d_i-s)l/2)$ (the orbit is a union of cycles, $u_i(s)=u_i(d_i-s)=1$) or
+$4\sinh^2(d_il/4)$ (pairs of roots with product $-2$). For instance Lehmer's number is given by
+$d_1=d_2=8$, an orbit of pairwise orthogonal roots, a cycle with $s=3$, and one link ($v$ equal to $1$ at one
+point): $8\sinh(3l/2)\sinh(5l/2)\cosh(4l)=1$ at $l=\log\lam$.
+
+For two orbits $O_1$, $O_2$ of roots of walls of a chamber, Lemma~\ref{lem:char} reads as follows. For
+$\zeta^e=1$ put $\hat v(\zeta)=\sum_{n\bmod e}v(n)\zeta^{n}$ and
+$\hat u_i(\zeta)=\sum_{n\bmod d_i}u_i(n)\zeta^{n}$, which is real. If the span of $O_1\cup O_2$ contains a
+vector of negative norm and $D_1(O_1),D_1(O_2)\le2$, then
+\begin{equation}\label{eq:pos2}
+\begin{gathered}
+\frac{d_1d_2}{e^2}\,|\hat v(\zeta)|^2\le(2-\hat u_1(\zeta))(2-\hat u_2(\zeta))\qquad(\zeta^e=1,\ \zeta\ne1),\\
+\frac{d_1d_2}{e^2}\,\hat v(1)^2>(2-D_1(O_1))(2-D_1(O_2)) .
+\end{gathered}
+\end{equation}
+The first inequality says that $\det E^\zeta\ge0$, the second one that $\det(E_{ij})<0$.
+
+\section{Computations}\label{sec:data}
+
+The programs and their outputs are in the repository named at the end. The matrices of the isometries are
+integer matrices, and the facts on orbits and on characteristic polynomials are exact; eigenvalues of Gram
+matrices and roots of polynomials are computed in floating point.
+
+\subsection*{The known pairs} For each of the $576$ pairs of \cite{SalemExp3} the word of \cite{SalemTwist}
+was computed again and the statements above were tested (program \texttt{words\_check.py}).
+\begin{itemize}
+\item For all $576$ pairs the characteristic polynomial of $\sigma$ is a product of cyclotomic polynomials. The
+orbits of the letters are all finite for $528$ pairs, and then $\sigma$ has finite order; for each of the
+other $48$ pairs exactly one letter has an infinite orbit.
+\item Theorem~\ref{thm:orbit}(a): for the $2064$ letters with a finite orbit, $s_\rho\sigma$ is hyperbolic
+exactly when $D_1\ge3$ ($273$ letters, one in each of $273$ pairs), and then its spectral radius is the root
+of $\Psi_\rho$, at most $\tau$ and at least $\lam$.
+\item Lemma~\ref{lem:parab} and Theorem~\ref{thm:orbit}(b), for the $48$ pairs: with $u=\sigma^N$ unipotent,
+$(u-1)^2\ne0=(u-1)^3$; the image of $(u-1)^2$ is spanned by an isotropic $f_0$ fixed by $\sigma$ with
+$\ip{f_0}{\rho_j}\le0$ for all the letters; for the letter with infinite orbit $h_0\in\{1,2,3,4,11\}$,
+$w(n)\ge0$ for $n\le3000$ with largest value between $25\,000$ and $118\,421$, the Gram matrix of
+$\alpha_0,\dots,\alpha_{39}$ is positive semidefinite on the combinations of sum $0$,
+$\sum_{n\le3000}w(n)\mu^{-n}$ differs from $1$ by less than $10^{-13}$, and $203/200<\mu\le\tau$; the smallest
+$\mu$ is $\lam$. These $48$ pairs have mass $\frac12$ and no positive coefficient.
+\item Proposition~\ref{prop:fam}(a) was tested on $11\,990$ sets of orbits (all of them when there are at most
+six orbits, a sample otherwise): the two conditions agree. For the $528$ pairs the products of distinct
+elements of $\Gamma$ are $\le0$ and $(E_{ij})$ is not positive semidefinite.
+\item There are $529$ minimal parts: one for each of the $528$ pairs, two for one pair. Kind (K1): $273$;
+kind (K2): $81$ parts, in $80$ pairs; kind (K3): $175$, with $3,4,\dots,10$ orbits for
+$24,18,4,22,13,20,4,70$ parts.
+\item Twists of the minimal parts: (K2): $5,6,7,8,10,12,15$; (K3): $1,2,3,4,5,6,8,12$; (K1): from $8$ to
+$90$.
+\item Proposition~\ref{prop:part}: the $529$ parts are connected, $\alpha>2$ and $\tau^{d'}\ge\beta(\Gamma')$,
+with equality for $27$ parts; the three other bounds hold. The number $\alpha$ is also the largest eigenvalue
+of the matrix $(B_{ij})$ completed by the $D_1(O_i)$ on the diagonal.
+\item Kind (K2): Lemma~\ref{lem:alpha2} holds for the $81$ parts; the smallest $\alpha$ is
+$(1+\sqrt{13})/2$. For letters $a$, $b$ of the two orbits, in the order of the word, the root of
+\eqref{eq:two} is the spectral radius of $s_as_b\sigma$ and is at most $\tau$; it is equal to $\tau$ for $56$
+of the $81$ parts.
+\item Kind (K3): the labels, the non-degeneracy, the signature, the proper principal minors and the relations
+of Remark~\ref{rem:K3} between labels and sizes hold for the $175$ parts; a label $\infty$ occurs only with
+three orbits, and no product $-2$ occurs. Up to the refinement used to compare them there are $28$ diagrams
+with their sizes. For $145$ parts the graph of the links is a tree; Proposition~\ref{prop:tree} holds for them. For instance $43$ parts are ten roots
+fixed by $\sigma$ forming the diagram $E_{10}$, with $\alpha=2.00659\ldots$ and $\beta=\lam$. For $16$ parts the
+graph of the links has a cycle through at least three orbits; they have $3$, $4$, $5$ or $7$ orbits and
+twists $3$, $4$ or $6$. In the other $14$ parts, with three orbits, two orbits are joined by two edges; their
+twists are $5$, $6$ or $8$.
+\item Lemma~\ref{lem:char} was tested for the $529$ parts and all the roots of unity $\zeta\ne1$ of order
+dividing the twist: $10\,524$ matrices $E^\zeta$, all positive semidefinite.
+\end{itemize}
+
+\subsection*{Theorem \ref{thm:eq}} For the $576$ words, $\det T$ was evaluated at $1/\tau$, $0.999/\tau$
+and $1.001/\tau$ with $60$ digits (\texttt{word\_budget\_check.py}; the series are summed exactly when the
+orbits are finite, and to $4000$ terms otherwise). The value at $1/\tau$ is at most $1.1\cdot10^{-55}$ times
+the larger of the two others, and $\det T$ changes sign between them, for all $576$.
+
+\subsection*{Two orbits} Program \texttt{two\_families.py}. On $400$ random configurations of two orbits
+with $D_1\le2$ (equal and unequal sizes, values of $v$ in $\{0,1,2\}$) the smallest positive root of
+\eqref{eq:two} agrees with the spectral radius of the matrix of $s_as_b\sigma$ to $7\cdot10^{-15}$, and the
+conditions \eqref{eq:pos2} agree with the count of the negative eigenvalues of the Gram matrix.
+
+Then the configurations were listed with $e\le16$, $v$ with values $0,1$ (values $0,1,2$ for $e\le7$) up to
+rotation, all the shapes of orbits with $D_1\le2$, and all sizes $d_1\le d_2$ with twist at most $64$, which
+satisfy \eqref{eq:pos2}: $30\,941$ cases. For each, the smallest root over the $e$ choices of $b$ in its orbit
+was computed when it is below $1.31$: this happens for $111$ of them. The smallest value is Lehmer's number,
+attained by three configurations (two of them counted in both orders): $8$ orthogonal roots and an $8$-cycle
+with $s=3$; $10$ roots in $5$ pairs ($D_1=1$) and a $10$-cycle with $s=3$; $6$ orthogonal roots and a
+$12$-cycle with $s=5$; each with one link. All three occur among the minimal parts of the known pairs. No case
+with twist from $19$ to $64$ gives a number below $1.31$. The $18$ distinct values below $13/10$ found are all
+among the $41$ Salem numbers of the list of \cite{SalemExp3}.
+
+A second list (\texttt{two\_families\_large.py}) takes $17\le e\le40$, twist at most $80$, and the functions
+$v$ with at most $4$ values equal to $1$, or at most $4$ values equal to $0$ and the others equal to $1$:
+$42\,318$ cases satisfy \eqref{eq:pos2} (here a configuration may be counted several times); $16$ give a
+number below $1.31$, always $1.230391\ldots$ with twist $20$, and none gives a number below $\lam$.
+
+These lists are not complete: they do not contain the configurations with $e>40$, nor those with
+$17\le e\le40$ and between $5$ and $e-5$ links; and a value of $v$ larger than $1$ is allowed only for
+$e\le7$.
+
+\subsection*{Three and four orbits} Two surveys of configurations of kind (K3) whose graph of links is not a tree. For three orbits of the same size $d\le48$ of pairwise orthogonal roots, each
+root having $0$, $1$ or $2$ neighbours in each of the two other orbits
+(\texttt{three\_families\_survey.py}), the configurations whose folded matrix is not positive semidefinite and
+which satisfy the conditions of Lemma~\ref{lem:char} have $d\in\{2,3,4,5,6,8,9\}$. For four such orbits with
+one neighbour along each edge of the diagram and $d\le30$ (\texttt{four\_families\_survey.py}; the diagrams
+are a triangle with a pendant vertex, the complete graph minus an edge, and the complete graph) they have
+$d\in\{2,3,4,6\}$.
+
+\subsection*{Lean} The file \texttt{SalemLean/Words.lean} of \url{https://github.com/elezior/salem-lean}
+contains, checked by the Lean kernel: the case $k=1$ and the algebraic step for $k$ letters of the proof of
+Theorem~\ref{thm:eq}, in the form with the resolvent $(\lambda-\sigma)^{-1}$, over any field; the passage from
+the determinant to equation \eqref{eq:two}; and the numerical inequalities of the proofs of
+Lemma~\ref{lem:alpha2} and Theorem~\ref{thm:pairs}. The theorems of this note are not formalised.
+
+\section{Remarks}
+
+\begin{remark}
+The letters depend on the chamber, but the statements above hold for every word along the axis. For the
+pairs without positive coefficient the word can be taken with one letter
+\cite{SalemUnsigned,SalemTwist}; the positive coefficients are what produces several letters.
+\end{remark}
+
+\begin{remark}
+For a part of kind (K3) whose graph of links is not a tree, the proof of Proposition~\ref{prop:tree} shows
+that, for every root of unity $\zeta\ne1$ whose order divides all the $e_i$, the Hermitian matrix obtained
+from $(E_{ij})$ by multiplying the contribution of each edge of the graph of the links by a power of $\zeta$
+is positive semidefinite, while $(E_{ij})$ itself is not. These powers can be removed along a spanning tree,
+and what remains is one root of unity for each independent cycle of the graph. So the common divisor of the $e_i$ is restricted by the diagram. I have not
+tried to make this into a bound here; the surveys of Section~\ref{sec:data} suggest that the twists of the
+parts of kind (K3) are small.
+\end{remark}
+
+\subsection*{Acknowledgements} The computations and the writing were carried out with the assistance of an AI
+system (Claude, Anthropic), under my direction; I take responsibility for the content. The work has not been
+refereed. Code, data and logs: \url{\thisrepo}; this preprint, all versions: \thisdoi.
+
+\begin{thebibliography}{99}
+\bibitem{Howlett} R. B. Howlett, \emph{Coxeter groups and $M$-matrices}, Bull. London Math. Soc. \textbf{14}
+(1982), 137--141.
+\bibitem{Humphreys} J. E. Humphreys, \emph{Reflection groups and Coxeter groups}, Cambridge Studies in Advanced
+Mathematics \textbf{29}, Cambridge University Press, 1990.
+\bibitem{Lehmer} D. H. Lehmer, \emph{Factorization of certain cyclotomic functions}, Ann. of Math. (2)
+\textbf{34} (1933), 461--479.
+\bibitem{McMullen} C. T. McMullen, \emph{Coxeter groups, Salem numbers and the Hilbert metric}, Publ. Math.
+Inst. Hautes \'Etudes Sci. \textbf{95} (2002), 151--183.
+\bibitem{Salem45} R. Salem, \emph{Power series with integral coefficients}, Duke Math. J. \textbf{12} (1945),
+153--172.
+\bibitem{SalemExp3} T. A. Salem, \emph{Salem's construction with exponent at least three does not go below
+Lehmer's number}, preprint, Zenodo (2026), doi:10.5281/zenodo.25092717.
+\bibitem{SalemLattices} T. A. Salem, \emph{Salem's construction, root lattices and circulant polynomials},
+preprint, Zenodo (2026), doi:10.5281/zenodo.25122079.
+\bibitem{SalemUnsigned} T. A. Salem, \emph{Circulant polynomials without positive coefficients and Lehmer's
+number}, preprint, Zenodo (2026), doi:10.5281/zenodo.25125829.
+\bibitem{SalemTwist} T. A. Salem, \emph{Salem's construction with exponent two: reflections and the twist of a
+pair}, preprint, Zenodo (2026), doi:10.5281/zenodo.25377800.
+\bibitem{SalemTwoExp} T. A. Salem, \emph{Salem's construction: the exponents one and two of a Pisot
+polynomial}, preprint, Zenodo (2026), doi:10.5281/zenodo.25382987.
+\end{thebibliography}
+
+\end{document}

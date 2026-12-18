@@ -1,0 +1,16 @@
+0 k = 10 finite det at 1/tau: 7.55e-50  det at 0.999/tau, 1.001/tau: 9.510e+05 -1.067e+06
+50 k = 16 finite det at 1/tau: 2.67e-55  det at 0.999/tau, 1.001/tau: 4.444e+01 -4.733e+01
+100 k = 2 finite det at 1/tau: 1.33e-59  det at 0.999/tau, 1.001/tau: 4.959e-03 -5.015e-03
+150 k = 3 finite det at 1/tau: 5.31e-59  det at 0.999/tau, 1.001/tau: 1.690e-02 -1.724e-02
+200 k = 1 finite det at 1/tau: 2.60e-59  det at 0.999/tau, 1.001/tau: 8.724e-03 -8.817e-03
+250 k = 1 finite det at 1/tau: 1.90e-59  det at 0.999/tau, 1.001/tau: 8.727e-03 -8.814e-03
+300 k = 6 finite det at 1/tau: 2.62e-56  det at 0.999/tau, 1.001/tau: 1.573e+00 -1.650e+00
+350 k = 1 finite det at 1/tau: -2.00e-59  det at 0.999/tau, 1.001/tau: 1.194e-02 -1.209e-02
+400 k = 1 finite det at 1/tau: 4.10e-59  det at 0.999/tau, 1.001/tau: 1.247e-02 -1.264e-02
+450 k = 1 infinite det at 1/tau: 2.30e-59  det at 0.999/tau, 1.001/tau: 1.718e-02 -1.752e-02
+500 k = 4 finite det at 1/tau: 1.27e-58  det at 0.999/tau, 1.001/tau: 3.473e-02 -3.563e-02
+550 k = 2 finite det at 1/tau: -1.18e-59  det at 0.999/tau, 1.001/tau: 3.334e-03 -3.369e-03
+pairs: 576 (finite orbits 528, infinite 48) seconds 74
+largest |det T(1/tau)| relative to its values at 0.999/tau and 1.001/tau: 1.03e-55
+sign change of det T across 1/tau: 576 of 576
+not confirmed: 0

@@ -1,0 +1,9 @@
+words_check  exit 0  18 s  finished 01:09:01
+kinds_check  exit 0  39 s  finished 01:09:40
+word_budget_check  exit 0  76 s  finished 01:10:56
+three_families_survey_48  exit 0  3 s  finished 01:10:59
+four_families_survey_30  exit 0  1 s  finished 01:11:00
+two_families_large_17_40  exit 0  47 s  finished 01:11:47
+two_families_16_7_64  exit 0  4 s  finished 01:11:51
+ALL DONE
+words_check  run again after two_families.py, so that its part D reads out/two_families.json: exit 0, stderr empty

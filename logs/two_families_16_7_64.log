@@ -1,0 +1,91 @@
+=== Part 1: tests on random configurations
+configurations: 400 (with one negative eigenvalue: 136); character test differs: 0; equation differs: 0; largest relative error 6.9e-15
+=== Part 2: enumeration (weights 0/1 for e <= 16, weights 0/1/2 for e <= 7, twist <= 64)
+   e =  1 done: configurations so far 3988 (0 s)
+   e =  2 done: configurations so far 9303 (0 s)
+   e =  3 done: configurations so far 11954 (0 s)
+   e =  4 done: configurations so far 15654 (0 s)
+   e =  5 done: configurations so far 17902 (0 s)
+   e =  6 done: configurations so far 20806 (1 s)
+   e =  7 done: configurations so far 22639 (1 s)
+   e =  8 done: configurations so far 24055 (1 s)
+   e =  9 done: configurations so far 25002 (1 s)
+   e = 10 done: configurations so far 26239 (1 s)
+   e = 11 done: configurations so far 26781 (1 s)
+   e = 12 done: configurations so far 27836 (1 s)
+   e = 13 done: configurations so far 28345 (2 s)
+   e = 14 done: configurations so far 29136 (2 s)
+   e = 15 done: configurations so far 29856 (2 s)
+   e = 16 done: configurations so far 30941 (2 s)
+configurations with exactly one negative eigenvalue: 30941  of which lambda < 1.31: 111
+twist: number of configurations, smallest lambda and one configuration (d1, shape, d2, shape, v, j)
+     2:     43   -
+     3:     40   -
+     4:    226   -
+     5:    230   1.293486  (5, '0', 5, ('2c', 2), [0, 0, 0, 0, 1], 0)
+     6:    554   1.280638  (2, '0', 6, '1', [0, 1], 0)
+     7:    293   1.200027  (7, '0', 7, ('2c', 3), [0, 0, 0, 0, 0, 0, 1], 0)
+     8:    487   1.176281  (8, '0', 8, ('2c', 3), [0, 0, 0, 0, 0, 0, 0, 1], 0)
+     9:    175   1.252776  (9, '0', 9, '0', [0, 0, 0, 0, 0, 1, 0, 1, 1], 0)
+    10:    500   1.176281  (10, '1', 10, ('2c', 3), [0, 0, 0, 0, 0, 0, 0, 0, 0, 1], 0)
+    11:     58   -
+    12:    935   1.176281  (6, '0', 12, ('2c', 5), [0, 0, 0, 0, 0, 1], 0)
+    13:     78   1.255094  (13, '0', 13, '0', [0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1], 0)
+    14:    393   1.230391  (14, '0', 14, '0', [0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1], 0)
+    15:    343   1.216392  (15, '0', 15, '0', [0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 1], 0)
+    16:    720   1.202617  (4, '0', 16, ('2c', 7), [0, 0, 0, 1], 0)
+    17:     18   -
+    18:    619   1.202617  (6, '1', 18, ('2c', 7), [0, 0, 0, 0, 0, 1], 0)
+    19:     20   -
+    20:    540   -
+    21:    201   -
+    22:    246   -
+    23:     24   -
+    24:    896   -
+    25:    184   -
+    26:    283   -
+    27:    191   -
+    28:    670   -
+    29:     30   -
+    30:   1130   -
+    31:     32   -
+    32:    604   -
+    33:    229   -
+    34:    206   -
+    35:    312   -
+    36:   1246   -
+    37:     38   -
+    38:    228   -
+    39:    289   -
+    40:   1035   -
+    41:     42   -
+    42:   1438   -
+    43:     44   -
+    44:    681   -
+    45:    686   -
+    46:    272   -
+    47:     48   -
+    48:   1846   -
+    49:    250   -
+    50:    827   -
+    51:    192   -
+    52:    821   -
+    53:     54   -
+    54:   1161   -
+    55:    428   -
+    56:   1519   -
+    57:    214   -
+    58:    338   -
+    59:     60   -
+    60:   3405   -
+    61:     62   -
+    62:    360   -
+    63:    758   -
+    64:   1089   -
+smallest lambda: 1.1762808182599176 ; configurations below Lehmer's number: 0 ; largest twist with lambda < 1.31: 18
+configurations giving Lehmer's number (within 1e-6): 5
+    (12, 6, '0', 12, ('2c', 5), [0, 0, 0, 0, 0, 1], 0)
+    (8, 8, '0', 8, ('2c', 3), [0, 0, 0, 0, 0, 0, 0, 1], 0)
+    (8, 8, ('2c', 3), 8, '0', [0, 0, 0, 0, 0, 0, 0, 1], 0)
+    (10, 10, '1', 10, ('2c', 3), [0, 0, 0, 0, 0, 0, 0, 0, 0, 1], 0)
+    (10, 10, ('2c', 3), 10, '1', [0, 0, 0, 0, 0, 0, 0, 0, 0, 1], 0)
